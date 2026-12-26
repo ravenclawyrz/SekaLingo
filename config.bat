@@ -13,7 +13,7 @@ rem --- Launch mode -------------------------------------------------
 rem   wsl = run the backend inside WSL (DEFAULT, no Windows Python needed)
 rem   win = run the backend with Python installed on Windows
 rem
-set MODE=win
+set MODE=wsl
 
 rem --- WSL mode options --------------------------------------------
 rem  WSL distro name. Leave blank to use the default distro.

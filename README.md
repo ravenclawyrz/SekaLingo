@@ -173,6 +173,14 @@ cd webapp && npm install && npm run build && cd ..
 **Q：数据存在哪里？重装会丢吗？**
 剧情数据与索引存于数据目录（WSL：`~/.local/share/pjsk-search`；Windows：项目 `data/`），收藏/设置/清单等用户数据独立存于 `~/.pjsk_searcher`（或 `%APPDATA%\PJSK例句检索`），删除软件目录不丢用户数据。
 
+**Q：Windows 模式下查询明显比 WSL 慢？**
+多数是 Windows Defender 对 SQLite 数据库文件逐次实时扫描造成的（大量小随机读会放大数倍）。在管理员 PowerShell 中为数据目录添加排除即可恢复：
+```powershell
+Add-MpPreference -ExclusionPath "D:\SE_project\SekaLingo\data"
+Add-MpPreference -ExclusionPath "$env:APPDATA\PJSK例句检索"
+```
+（其他安全软件同理，将数据目录加入排除/信任区。）
+
 **Q：想清空全部数据重新开始？**
 双击 [恢复出厂设置.bat](恢复出厂设置.bat) 一键清空剧情数据与用户数据（设置/收藏/清单等），恢复全新安装状态。
 
@@ -194,7 +202,7 @@ cd webapp && npm install && npm run build && cd ..
 cd backend && ../.venv/bin/python -m pytest        # 84 项（真实语料未就绪时相关用例自动跳过）
 ```
 
-**文档**（docs/）：[软件需求规约.md](docs/软件需求规约.md)（含用例模型与用例图）、[软件设计模型.md](docs/软件设计模型.md)（含各用例时序图与设计类图）、[软件测试报告.md](docs/软件测试报告.md)、[人机协作开发经验报告.md](docs/人机协作开发经验报告.md)。
+**文档**（docs/）：[软件需求规约.md](docs/软件需求规约.md)（含用例模型与用例图）、[软件设计模型.md](docs/软件设计模型.md)（含各用例时序图与设计类图）、[详细设计.md](docs/详细设计.md)（页面/模块/数据/接口级实现方案）、[软件测试报告.md](docs/软件测试报告.md)、[人机协作开发经验报告.md](docs/人机协作开发经验报告.md)。
 
 **数据维护脚本**（backend/scripts/）：gen_release_dates.py（实装日期表）、gen_homophones.py（同音词典）、gen_speaker_names.py（角色中日名对照）、import_data.py（全量导入）、gen_contribution_queries.py、smoke_test.py。
 
@@ -214,7 +222,7 @@ SekaLingo/
 ├── resources/               # 静态资源：内置清单、日期表、同音词典、角色名对照等
 │   ├── checklists/          # 内置清单（N1-N5 语法与词汇，自动导入）
 │   └── checklists_extra/    # 额外示例清单（不自动导入，可手动导入）
-├── docs/                    # 需求规约、设计模型、测试报告、人机协作开发经验报告
+├── docs/                    # 需求规约、设计模型、详细设计、测试报告、人机协作开发经验报告
 ├── 启动.bat / 打开网页.bat   # Windows 一键启动（默认 Windows Python 模式）
 ├── 配置.bat                 # 图形化启动配置（Windows 自带 PowerShell 实现）
 ├── 恢复出厂设置.bat        # 一键清空数据（恢复全新安装状态）
