@@ -78,7 +78,7 @@ onUnmounted(() => clearInterval(timer))
 
 <template>
   <div class="bootstrap">
-    <h2>SekaLingo 語学のセカイ</h2>
+    <h2>SekaLingo（語学のセカイ）</h2>
     <p class="subtitle">PJSK 爱好者的日语学习例句检索工具</p>
     <el-card class="panel">
       <template v-if="state === 'loading'">

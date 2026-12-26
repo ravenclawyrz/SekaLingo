@@ -36,7 +36,7 @@ onMounted(async () => {
   <div class="app">
     <div class="top-nav-wrap">
       <el-menu mode="horizontal" :default-active="active" router class="top-nav">
-        <div class="brand">SekaLingo<span class="brand-en">語学のセカイ</span></div>
+        <div class="brand">SekaLingo<span class="brand-en">（語学のセカイ）</span></div>
         <el-menu-item index="/">搜索</el-menu-item>
         <el-menu-item index="/checklists">清单</el-menu-item>
         <el-menu-item index="/favorites">收藏</el-menu-item>

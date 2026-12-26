@@ -22,7 +22,7 @@ from infra.static_hosting import mount_static
 
 
 def create_app(base_dir=None) -> FastAPI:
-    app = FastAPI(title="語学のセカイ SekaLingo", version="1.0.0")
+    app = FastAPI(title="SekaLingo（語学のセカイ）", version="1.0.0")
     app.state.container = create_container(base_dir)
     app.include_router(api_router)
     mount_static(app, app.state.container.paths.web_dist())
@@ -98,7 +98,7 @@ def _takeover_existing(pid_file: Path) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="語学のセカイ SekaLingo 后端服务")
+    parser = argparse.ArgumentParser(description="SekaLingo（語学のセカイ）后端服务")
     parser.add_argument("--host", default=None)
     parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--no-browser", action="store_true")
