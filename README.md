@@ -50,7 +50,7 @@
 
 > 想用 WSL 运行：双击 [配置.bat](配置.bat)（图形界面）把 MODE 改为 wsl 即可——后端跑在 WSL 内，无需 Windows Python。
 
-**macOS**：双击 [start.command](start.command)（首次可能需右键 →「打开」以通过系统安全检查），或在终端运行 `bash start.sh`——自动创建虚拟环境、安装依赖、就绪后打开浏览器。macOS 以本机 Python 原生活行（无 WSL 概念、不读 config.bat）：配置全部在设置页完成，端口可用 `bash start.sh --port 9000` 指定，数据目录可用环境变量 `PJSK_DATA_DIR` 覆盖。
+**macOS**：双击 [启动.command](启动.command)（首次可能需右键 →「打开」以通过系统安全检查），或在终端运行 `bash start.sh`——自动创建虚拟环境、安装依赖、就绪后打开浏览器。macOS 以本机 Python 原生活行（无 WSL 概念、不读 config.bat）：配置全部在设置页完成，端口可用 `bash start.sh --port 9000` 指定，数据目录可用环境变量 `PJSK_DATA_DIR` 覆盖。配套工具：[恢复出厂设置.command](恢复出厂设置.command)（一键清空全部数据）与 [打开网页.command](打开网页.command)（服务已运行时打开页面）；Linux 对应为 `bash reset.sh` 与 `bash open-page.sh`。
 
 **Linux / WSL 内手动运行**：
 
@@ -83,7 +83,7 @@ cd webapp && npm install && npm run build && cd ..
 
 ## 3 系统要求
 
-- Windows 10/11（推荐，双击即用、无需预装任何东西）、macOS（双击 start.command）或任意 Linux（含 WSL 内直接运行）
+- Windows 10/11（推荐，双击即用、无需预装任何东西）、macOS（双击 启动.command）或任意 Linux（含 WSL 内直接运行）
 - 内存 ≥ 2GB（后端常驻约数百 MB）
 - 磁盘 ≥ 2GB（剧情数据 + 索引）
 - 首次使用需联网下载剧情数据（之后除「一键更新」外全部离线可用）
@@ -229,7 +229,9 @@ SekaLingo/
 │   └── checklists_extra/    # 额外示例清单（不自动导入，可手动导入）
 ├── docs/                    # 需求规约、设计模型、详细设计、测试报告、人机协作开发经验报告
 ├── 启动.bat / 打开网页.bat   # Windows 一键启动（默认 Windows Python 模式）
-├── start.command             # macOS 双击启动
+├── 启动.command              # macOS 双击启动
+├── 恢复出厂设置.command       # macOS 一键清空数据（Linux：bash reset.sh）
+├── 打开网页.command           # macOS 打开页面（Linux：bash open-page.sh）
 ├── 配置.bat                 # 图形化启动配置（Windows 自带 PowerShell 实现）
 ├── 恢复出厂设置.bat        # 一键清空数据（恢复全新安装状态）
 ├── config.bat               # 启动配置文件（也可用记事本直接编辑）
