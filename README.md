@@ -46,9 +46,9 @@
 
 ## 2 快速开始
 
-**Windows（推荐）：双击 [启动.bat](启动.bat)**，首次运行会自动完成全部准备工作（创建虚拟环境、安装依赖），约 10 秒后自动打开浏览器 http://127.0.0.1:8000。
+**Windows（默认）：双击 [启动.bat](启动.bat)**，全程自动：未安装 Python 3.10+ 时询问并自动安装（winget 静默安装）；自动创建虚拟环境并安装全部依赖（含形态分析器）；后端就绪后自动打开浏览器 http://127.0.0.1:8000。首次运行约 2-3 分钟（装环境）+ 首次数据更新约 5-15 分钟。
 
-> 前提：已安装 WSL（`wsl --install`）。未安装 WSL 时，可编辑 [config.bat](config.bat) 将 `MODE` 改为 `win`，使用 Windows 本机 Python 3.10+ 运行。
+> 想用 WSL 运行：双击 [配置.bat](配置.bat)（图形界面）把 MODE 改为 wsl 即可——后端跑在 WSL 内，无需 Windows Python。
 
 **Linux / WSL 内手动运行**：
 
@@ -73,7 +73,7 @@ cd webapp && npm install && npm run build && cd ..
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `MODE` | `wsl` | `wsl`=后端跑在 WSL（不需要 Windows Python）；`win`=用 Windows 的 Python 3.10+ 运行 |
+| `MODE` | `win` | `win`=用 Windows 的 Python 运行（默认，缺 Python 自动安装）；`wsl`=后端跑在 WSL（不需要 Windows Python） |
 | `WSL_DISTRO` | 空 | WSL 发行版名（如 `Ubuntu-22.04`），留空用默认发行版 |
 | `WSL_PROJECT_DIR` | 空 | 项目在 WSL 内的路径；**留空则自动检测**，项目挪到任何目录都不用改 |
 | `WIN_PYTHON` | 空 | Windows 模式下的 Python 路径（如 `C:\Python310\python.exe`），留空自动探测 |
@@ -81,7 +81,7 @@ cd webapp && npm install && npm run build && cd ..
 
 ## 3 系统要求
 
-- Windows 10/11（推荐，WSL 免装 Python）或任意 Linux（含 WSL 内直接运行）
+- Windows 10/11（推荐，双击即用、无需预装任何东西）或任意 Linux（含 WSL 内直接运行）
 - 内存 ≥ 2GB（后端常驻约数百 MB）
 - 磁盘 ≥ 2GB（剧情数据 + 索引）
 - 首次使用需联网下载剧情数据（之后除「一键更新」外全部离线可用）
@@ -173,6 +173,9 @@ cd webapp && npm install && npm run build && cd ..
 **Q：数据存在哪里？重装会丢吗？**
 剧情数据与索引存于数据目录（WSL：`~/.local/share/pjsk-search`；Windows：项目 `data/`），收藏/设置/清单等用户数据独立存于 `~/.pjsk_searcher`（或 `%APPDATA%\PJSK例句检索`），删除软件目录不丢用户数据。
 
+**Q：想清空全部数据重新开始？**
+双击 [恢复出厂设置.bat](恢复出厂设置.bat) 一键清空剧情数据与用户数据（设置/收藏/清单等），恢复全新安装状态。
+
 **Q：Windows 模式下没有安装 Python？**
 启动器会询问是否自动安装（通过系统自带的 winget 静默安装 Python 3.12，无需手动操作）；若安装失败会自动打开官网下载页。
 
@@ -212,8 +215,10 @@ SekaLingo/
 │   ├── checklists/          # 内置清单（N1-N5 语法与词汇，自动导入）
 │   └── checklists_extra/    # 额外示例清单（不自动导入，可手动导入）
 ├── docs/                    # 需求规约、设计模型、测试报告、人机协作开发经验报告
-├── 启动.bat / 打开网页.bat   # Windows 一键启动（WSL 模式）
-├── config.bat               # 启动配置
+├── 启动.bat / 打开网页.bat   # Windows 一键启动（默认 Windows Python 模式）
+├── 配置.bat                 # 图形化启动配置（Windows 自带 PowerShell 实现）
+├── 恢复出厂设置.bat        # 一键清空数据（恢复全新安装状态）
+├── config.bat               # 启动配置文件（也可用记事本直接编辑）
 ├── start.sh                 # Linux/WSL 启动脚本
 └── README.md
 ```
