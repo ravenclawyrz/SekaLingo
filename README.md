@@ -50,7 +50,7 @@
 
 > 想用 WSL 运行：双击 [配置.bat](配置.bat)（图形界面）把 MODE 改为 wsl 即可——后端跑在 WSL 内，无需 Windows Python。
 
-**macOS**：双击 [start.command](start.command)（首次可能需右键 →「打开」以通过系统安全检查），或在终端运行 `bash start.sh`——自动创建虚拟环境、安装依赖、就绪后打开浏览器。
+**macOS**：双击 [start.command](start.command)（首次可能需右键 →「打开」以通过系统安全检查），或在终端运行 `bash start.sh`——自动创建虚拟环境、安装依赖、就绪后打开浏览器。macOS 以本机 Python 原生活行（无 WSL 概念、不读 config.bat）：配置全部在设置页完成，端口可用 `bash start.sh --port 9000` 指定，数据目录可用环境变量 `PJSK_DATA_DIR` 覆盖。
 
 **Linux / WSL 内手动运行**：
 
