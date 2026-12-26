@@ -1,0 +1,446 @@
+{
+ "id": "builtin_n5",
+ "name": "N5 语法",
+ "description": "N5 语法（数据来源：OpenJLPT，CC BY-SA 4.0，完整条目；可在软件中编辑增补）",
+ "builtin": true,
+ "source": {
+  "name": "OpenJLPT",
+  "license": "CC BY-SA 4.0",
+  "url": "https://github.com/evanclan/OpenJLPT"
+ },
+ "entries": [
+  {
+   "expression": "〜は",
+   "note": "as for; marks the topic of the sentence",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜が（subject）",
+   "note": "marks the subject; points out new or focused information",
+   "query": "[N]が",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜を",
+   "note": "marks the direct object of a verb; marks a place moved through or left",
+   "query": "[N]を"
+  },
+  {
+   "expression": "〜に（time）",
+   "note": "at; on; in (a specific point in time)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜に（destination）",
+   "note": "to; into (the destination of movement)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜に（place of existence）",
+   "note": "in; at; on (where someone or something is)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜に（indirect object）",
+   "note": "to (the person who receives or is the target of an action)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜に（frequency）",
+   "note": "per; in (how many times within a period)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜へ",
+   "note": "to; toward (the direction of movement)",
+   "query": "[N]へ"
+  },
+  {
+   "expression": "〜で（place of action）",
+   "note": "at; in (the place where an action happens)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜で（means）",
+   "note": "by; with; in (means, tool, method or language)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜と（and）",
+   "note": "and (joining nouns in a complete list)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜と（with）",
+   "note": "with; together with (a partner in an action)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜や",
+   "note": "and (giving some examples out of more); ... and so on",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜か（or）",
+   "note": "or (a choice between nouns)",
+   "query": "[N]か",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜も",
+   "note": "also; too; (with a negative) not ... either; neither ... nor",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜の（possessive）",
+   "note": "'s; of (possession, belonging or description)",
+   "query": "[N]の",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜から（from）",
+   "note": "from (a starting point in time or place)",
+   "query": "[N]から",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜まで（until）",
+   "note": "until; up to; as far as",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜か（question）",
+   "note": "(question marker) turns a sentence into a question",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ね",
+   "note": "isn't it?; right? (seeking agreement or sharing a feeling)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜よ",
+   "note": "you know; I tell you (giving new information or emphasis)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜より",
+   "note": "than (the standard of comparison)",
+   "query": "[N]より"
+  },
+  {
+   "expression": "〜の方が〜より",
+   "note": "X is more ... than Y",
+   "reading": "〜のほうが〜より",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜と〜とどちらが",
+   "note": "which is more ..., X or Y?",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜の中で〜が一番",
+   "note": "... is the most ... among/of",
+   "reading": "〜のなかで〜がいちばん",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜です",
+   "note": "is; am; are (polite copula)",
+   "query": "[N]です"
+  },
+  {
+   "expression": "〜だ",
+   "note": "is; am; are (plain copula)",
+   "query": "[N]だ"
+  },
+  {
+   "expression": "〜ではありません / 〜じゃない",
+   "note": "is not; am not; are not",
+   "query": "[N]ではありません / 〜じゃない"
+  },
+  {
+   "expression": "〜でした",
+   "note": "was; were (polite past copula)",
+   "query": "[N]でした"
+  },
+  {
+   "expression": "〜ます",
+   "note": "polite non-past verb ending (do; will do)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ません",
+   "note": "do not; will not (polite negative)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ました",
+   "note": "did (polite past)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ませんでした",
+   "note": "did not (polite past negative)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ない",
+   "note": "do not; will not (plain negative of verbs)",
+   "query": "[Vない形]"
+  },
+  {
+   "expression": "〜た",
+   "note": "did (plain past of verbs)",
+   "query": "[Vた]"
+  },
+  {
+   "expression": "〜ましょう",
+   "note": "let's (do)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ましょうか",
+   "note": "shall I ...?; shall we ...?",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ませんか",
+   "note": "won't you ...?; would you like to ...? (polite invitation)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜たい",
+   "note": "want to (do)",
+   "query": "[Vます]たい"
+  },
+  {
+   "expression": "〜がほしい",
+   "note": "want (something)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜をください",
+   "note": "please give me (something); I'll have",
+   "query": "[N]をください"
+  },
+  {
+   "expression": "〜てください",
+   "note": "please (do)",
+   "query": "[Vて]ください"
+  },
+  {
+   "expression": "〜ないでください",
+   "note": "please don't (do)",
+   "query": "[Vない]ないでください"
+  },
+  {
+   "expression": "〜てもいい",
+   "note": "may; it's okay to",
+   "query": "[Vて]もいい / [Aて]もいい"
+  },
+  {
+   "expression": "〜てはいけない",
+   "note": "must not; may not",
+   "query": "[Vて]はいけない"
+  },
+  {
+   "expression": "〜なければならない / 〜なくてはいけない",
+   "note": "must; have to",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜なくてもいい",
+   "note": "don't have to; need not",
+   "query": "[Vない]くてもいい / [A1く]なくてもいい"
+  },
+  {
+   "expression": "〜ている",
+   "note": "be doing (ongoing action); be in a state (result of a change); do regularly",
+   "query": "[Vて]いる"
+  },
+  {
+   "expression": "〜て",
+   "note": "and; and then (linking actions in order)",
+   "query": "[Vて]"
+  },
+  {
+   "expression": "〜てから",
+   "note": "after doing; (do A) and then (B); since",
+   "query": "[Vて]から"
+  },
+  {
+   "expression": "〜たり〜たりする",
+   "note": "do things like A and B; sometimes A, sometimes B",
+   "query": "[Vたり]〜[Vたり]する"
+  },
+  {
+   "expression": "〜たことがある",
+   "note": "have (ever) done; have the experience of doing",
+   "query": "[Vた]ことがある"
+  },
+  {
+   "expression": "〜前に",
+   "note": "before (doing); before (an event); ago",
+   "reading": "〜まえに",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜後で",
+   "note": "after (doing); after (an event)",
+   "reading": "〜あとで",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ながら（while）",
+   "note": "while (doing two actions at the same time)",
+   "query": "[Vます]ながら"
+  },
+  {
+   "expression": "〜に行く",
+   "note": "go (somewhere) to do",
+   "reading": "〜にいく",
+   "query": "[N]に行く"
+  },
+  {
+   "expression": "〜が好き / 〜が嫌い",
+   "note": "like; dislike",
+   "reading": "〜がすき / 〜がきらい",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜が上手 / 〜が下手",
+   "note": "good at; bad at",
+   "reading": "〜がじょうず / 〜がへた",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜がある / 〜がいる",
+   "note": "there is; there are; have (ある for things, いる for people and animals)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜から（reason）",
+   "note": "because; since; so",
+   "query": "[V基本]から / [A1]から"
+  },
+  {
+   "expression": "〜が（but）",
+   "note": "but; although",
+   "query": "[V基本]が / [A1]が"
+  },
+  {
+   "expression": "〜でしょう",
+   "note": "probably; I think; ..., right?",
+   "query": "[N]でしょう"
+  },
+  {
+   "expression": "〜くなる / 〜になる",
+   "note": "become; get; turn",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜にする（decide）",
+   "note": "decide on; choose; I'll have",
+   "query": "[N]にする",
+   "ambiguous": true
+  },
+  {
+   "expression": "まだ〜ていない",
+   "note": "not yet (have done)",
+   "ambiguous": true
+  },
+  {
+   "expression": "もう〜た",
+   "note": "already (have done); (in questions) yet",
+   "ambiguous": true
+  },
+  {
+   "expression": "あまり〜ない",
+   "note": "not very; not much; not often",
+   "ambiguous": true
+  },
+  {
+   "expression": "全然〜ない",
+   "note": "not at all; not in the least",
+   "reading": "ぜんぜん〜ない",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜だけ",
+   "note": "only; just",
+   "query": "[用連体]だけ"
+  },
+  {
+   "expression": "〜くらい / 〜ぐらい（approximately）",
+   "note": "about; approximately (an amount or length of time)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ごろ",
+   "note": "around; about (a point in time)",
+   "ambiguous": true
+  },
+  {
+   "expression": "何も〜ない / 誰も〜ない",
+   "note": "nothing; nobody; not anything; not anyone",
+   "reading": "なにも〜ない / だれも〜ない",
+   "ambiguous": true
+  },
+  {
+   "expression": "何か / 誰か / どこか",
+   "note": "something; someone; somewhere",
+   "reading": "なにか / だれか / どこか",
+   "ambiguous": true
+  },
+  {
+   "expression": "これ / それ / あれ / どれ",
+   "note": "this one; that one (near you); that one (over there); which one",
+   "ambiguous": true
+  },
+  {
+   "expression": "この / その / あの / どの",
+   "note": "this; that (near you); that ... over there; which (before a noun)",
+   "ambiguous": true
+  },
+  {
+   "expression": "ここ / そこ / あそこ / どこ",
+   "note": "here; there (near you); over there; where",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜くない / 〜かった / 〜くなかった",
+   "note": "negative and past forms of i-adjectives (is not; was; was not)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜な（na-adjective）",
+   "note": "na-adjectives: take な before a noun and です or だ at the end of a sentence",
+   "query": "[A2]な",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜くて / 〜で",
+   "note": "and (linking adjectives or nouns)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜という（named）",
+   "note": "called; named",
+   "query": "[N]という"
+  }
+ ]
+}

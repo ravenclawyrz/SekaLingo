@@ -1,0 +1,913 @@
+{
+ "name": "综合日语第三册",
+ "description": null,
+ "builtin": false,
+ "entries": [
+  {
+   "expression": "～（だった）っけ",
+   "note": "<确认><询问>",
+   "reading": null,
+   "query": "～だっけ / ～だったっけ / ～んだっけ / ～んだったっけ / [Vた]っけ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎのことだから",
+   "note": "<对人物的判断>",
+   "reading": null,
+   "query": "[N]のことだから",
+   "ambiguous": false
+  },
+  {
+   "expression": "N1をN2とする／N1をN2として",
+   "note": "<确定>",
+   "reading": null,
+   "query": "[N]を[N]とする / [N]を[N]として",
+   "ambiguous": false
+  },
+  {
+   "expression": "～といっても",
+   "note": "<补充说明>",
+   "reading": null,
+   "query": "[N]といっても / [用連体]といっても",
+   "ambiguous": false
+  },
+  {
+   "expression": "～わりに（は）",
+   "note": "<比例失衡>",
+   "reading": null,
+   "query": "[N]のわりに / [用連体]わりに / [N]のわりには / [用連体]わりには",
+   "ambiguous": false
+  },
+  {
+   "expression": "ばかり",
+   "note": "<限定>",
+   "reading": null,
+   "query": "[N]ばかり / [N]にばかり / [N]でばかり / [N]とばかり",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ことになっている",
+   "note": "<约定><惯例>",
+   "reading": null,
+   "query": "[N]ということになっている / [V基本]ことになっている / [Vない形]ことになっている / ～ことになっている",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ということは～（ということ）だ",
+   "note": "<解释、说明>",
+   "reading": null,
+   "query": "～ということは～だ / ～ということは～ということだ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎにおける／において",
+   "note": "<空间><时间>",
+   "reading": null,
+   "query": "[N]における / [N]において",
+   "ambiguous": false
+  },
+  {
+   "expression": "～わけだ",
+   "note": "<说明>",
+   "reading": null,
+   "query": "[用連体]わけだ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎのもとで",
+   "note": "<影响><支配>",
+   "reading": null,
+   "query": "[N]のもとで",
+   "ambiguous": true
+  },
+  {
+   "expression": "～とともに",
+   "note": "<共同动作主体>",
+   "reading": null,
+   "query": "[N]とともに",
+   "ambiguous": false
+  },
+  {
+   "expression": "～とともに",
+   "note": "<同时>",
+   "reading": null,
+   "query": "[N]であるとともに / [A2]であるとともに / [A2]とともに / [用連体]とともに",
+   "ambiguous": true
+  },
+  {
+   "expression": "こそ",
+   "note": "<凸显>",
+   "reading": null,
+   "query": "[N]こそ / [N]にこそ / [N]でこそ / [N]とこそ",
+   "ambiguous": false
+  },
+  {
+   "expression": "～といえば",
+   "note": "<提出话题>",
+   "reading": null,
+   "query": "[N]といえば / [N]というと / [N]といったら",
+   "ambiguous": false
+  },
+  {
+   "expression": "～からといって～（とは限らない）",
+   "note": "<转折>",
+   "reading": null,
+   "query": "～からといって / ～からといって～とは限らない",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖてみせる",
+   "note": "<演示><决心>",
+   "reading": null,
+   "query": "[Vて]みせる",
+   "ambiguous": false
+  },
+  {
+   "expression": "それより（も）",
+   "note": "<递进。转换话题>",
+   "reading": null,
+   "query": "それより / それよりも",
+   "ambiguous": false
+  },
+  {
+   "expression": "だけ",
+   "note": "<限定>",
+   "reading": null,
+   "query": "[N]だけ / [用連体]だけ / だけでは",
+   "ambiguous": false
+  },
+  {
+   "expression": "N1をN2に",
+   "note": "<作为、当作>",
+   "reading": null,
+   "query": "[N]を[N]に / [N]を[N]にして",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎとしては",
+   "note": "<内容的具体化>",
+   "reading": null,
+   "query": "[N]としては",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎに限らず",
+   "note": "<非限定>",
+   "reading": null,
+   "query": "[N]に限らず",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖ（よ）うではないか/じゃないか",
+   "note": "<号召>",
+   "reading": null,
+   "query": "[V意向]ではないか / [V意向]じゃないか",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎ／Ｖるにあたり／にあたって",
+   "note": "<进行动作行为的时间>",
+   "reading": null,
+   "query": "[N]にあたり / [V基本]にあたり / [N]にあたって / [V基本]にあたって",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎに加えて",
+   "note": "<递进、累加>",
+   "reading": null,
+   "query": "[N]に加えて",
+   "ambiguous": false
+  },
+  {
+   "expression": "～やら～やら",
+   "note": "<并列>",
+   "reading": null,
+   "query": "[N]やら[N]やら / [V基本]やら[V基本]やら / [A]やら[A]やら",
+   "ambiguous": false
+  },
+  {
+   "expression": "それで～んだ",
+   "note": "<结果>",
+   "reading": null,
+   "query": "それで[用連体]んだ",
+   "ambiguous": true
+  },
+  {
+   "expression": "さすが",
+   "note": "<评价>",
+   "reading": null,
+   "query": "さすがは / さすがに",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖている／Ｖたつもりだ",
+   "note": "<主观认识>",
+   "reading": null,
+   "query": "[Vて]いるつもりだ / [Vた]つもりだ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖばいい",
+   "note": "<建议>",
+   "reading": null,
+   "query": "[Vば]いい / [Vたら]いい",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖばいいじゃない",
+   "note": "<委婉的建议>",
+   "reading": null,
+   "query": "[Vば]いいじゃない",
+   "ambiguous": true
+  },
+  {
+   "expression": "～だけに",
+   "note": "<成正比的因果关系>",
+   "reading": null,
+   "query": "[N]だけに / [用連体]だけに",
+   "ambiguous": true
+  },
+  {
+   "expression": "～はもちろん～（も）～",
+   "note": "<代表性事物>",
+   "reading": null,
+   "query": "[用連体]のはもちろん / [N]はもちろん / [用連体]のはもちろん～も～ / [N]のはもちろん～も～",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎをはじめ（として）",
+   "note": "<代表性事物>",
+   "reading": null,
+   "query": "[N]をはじめ / [N]をはじめとして",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎを抜きにして（は）",
+   "note": "<排除>",
+   "reading": null,
+   "query": "[N]を抜きにして / [N]を抜きにしては",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖるわけにはいかない",
+   "note": "<不可能>",
+   "reading": null,
+   "query": "[V基本]わけにはいかない / [Vない形]わけにはいかない",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖる一方（で）／その一方（で）",
+   "note": "<另外一种情况>",
+   "reading": null,
+   "query": "[V基本]一方 / [V基本]一方で / その一方 / その一方で",
+   "ambiguous": false
+  },
+  {
+   "expression": "むしろ",
+   "note": "<比较、选择>",
+   "reading": null,
+   "ambiguous": false
+  },
+  {
+   "expression": "～際",
+   "note": "<时点>",
+   "reading": null,
+   "query": "[N]の際 / [V連体]際",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖてはならない",
+   "note": "<禁止>",
+   "reading": null,
+   "query": "[Vて]はならない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ほどだ／～ほど～",
+   "note": "<程度>",
+   "reading": null,
+   "query": "[用連体]ほど / [用連体]ほどだ",
+   "ambiguous": false
+  },
+  {
+   "expression": "～末（に）",
+   "note": "<结果>",
+   "reading": null,
+   "query": "[Vた]末 / [Vた]末に / [N]の末 / [N]の末に",
+   "ambiguous": false
+  },
+  {
+   "expression": "～もかまわず",
+   "note": "<无视>",
+   "reading": null,
+   "query": "[用連体]のもかまわず / [N]もかまわず / [用連体]のも構わず / [N]も構わず",
+   "ambiguous": true
+  },
+  {
+   "expression": "よく～",
+   "note": "<评价>",
+   "reading": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "～わけじゃない／ではない",
+   "note": "<否定>",
+   "reading": null,
+   "query": "[用連体]わけじゃない / [用連体]わけではない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ものだから",
+   "note": "<理由>",
+   "reading": null,
+   "query": "[用連体]ものだから / [用連体]もんだから",
+   "ambiguous": false
+  },
+  {
+   "expression": "～に比べて",
+   "note": "<比较>",
+   "reading": null,
+   "query": "[N]に比べて / [N]にくらべて",
+   "ambiguous": false
+  },
+  {
+   "expression": "～かのようだ",
+   "note": "<印象、比喻>",
+   "reading": null,
+   "query": "[用連体]かのようだ / [N]であるかのようだ / [A2]であるかのようだ",
+   "ambiguous": true
+  },
+  {
+   "expression": "～させられる",
+   "note": "<不由自主的行为>",
+   "reading": null,
+   "query": "[V使役受身]",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｎからすれば",
+   "note": "<判断的角度>",
+   "reading": null,
+   "query": "[N]からすれば / [N]からすると / [N]からしたら",
+   "ambiguous": false
+  },
+  {
+   "expression": "～からこそ",
+   "note": "<凸显原因>",
+   "reading": null,
+   "ambiguous": false
+  },
+  {
+   "expression": "～ということだ",
+   "note": "<间接引语>",
+   "reading": null,
+   "ambiguous": false
+  },
+  {
+   "expression": "～とか",
+   "note": "<不确切的间接引语>",
+   "reading": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｖることはない",
+   "note": "<无必要>",
+   "reading": null,
+   "query": "[V基本]ことはない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ばかりか",
+   "note": "<附加、递进>",
+   "reading": null,
+   "query": "[N]ばかりか / [用連体]ばかりか",
+   "ambiguous": true
+  },
+  {
+   "expression": "まで",
+   "note": "<极端的事例>",
+   "reading": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "すなわち",
+   "note": "<换言之>",
+   "reading": null,
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎとなっている",
+   "note": "<既定>",
+   "reading": null,
+   "query": "[N]となっている",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎ以来／Ｖて以来",
+   "note": "<时间状语>",
+   "reading": null,
+   "query": "[N]以来 / [Vて]以来",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎまでして／Ｖてまで",
+   "note": "<极端的程度>",
+   "reading": null,
+   "query": "[N]までして / [Vて]まで",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎを問わず",
+   "note": "<无区别>",
+   "reading": null,
+   "query": "[N]を問わず",
+   "ambiguous": false
+  },
+  {
+   "expression": "～にかかわらず／にかかわりなく",
+   "note": "<无区别>",
+   "reading": null,
+   "query": "～にかかわらず / ～にかかわりなく",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ように",
+   "note": "<铺垫>",
+   "reading": null,
+   "query": "[N]のように / [V連体]ように",
+   "ambiguous": true
+  },
+  {
+   "expression": "ところが",
+   "note": "<转折>",
+   "reading": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｎはともかく（として）",
+   "note": "<另当别论>",
+   "reading": null,
+   "query": "[N]はともかく / [N]はともかくとして",
+   "ambiguous": false
+  },
+  {
+   "expression": "だからといって",
+   "note": "<转折>",
+   "reading": null,
+   "ambiguous": false
+  },
+  {
+   "expression": "それに対して／～のに対して",
+   "note": "<对比>",
+   "reading": null,
+   "query": "それに対して / [用連体]のに対して",
+   "ambiguous": false
+  },
+  {
+   "expression": "～というわけだ",
+   "note": "<说明>",
+   "reading": null,
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎにしてみれば",
+   "note": "<看法>",
+   "reading": null,
+   "query": "[N]にしてみれば",
+   "ambiguous": true
+  },
+  {
+   "expression": "A／Ｖて（で）ならない",
+   "note": "<极端的心理状态>",
+   "reading": null,
+   "query": "[用て]ならない",
+   "ambiguous": false
+  },
+  {
+   "expression": "さえ",
+   "note": "<凸显代表性的事物>",
+   "reading": null,
+   "query": "[N]さえ / [N]にさえ / [N]でさえ / [N]とさえ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖるまでもない",
+   "note": "<没有必要>",
+   "reading": null,
+   "query": "[V基本]までもない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ばかりに",
+   "note": "<消极性的原因>",
+   "reading": null,
+   "query": "[用連体]ばかりに",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ものだ",
+   "note": "<事物的本质>",
+   "reading": null,
+   "query": "[V連体]ものだ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎ１ならではのＮ２",
+   "note": "<特有的事物>",
+   "reading": null,
+   "query": "[N]ならではの[N]",
+   "ambiguous": false
+  },
+  {
+   "expression": "～といってよい",
+   "note": "<评价>",
+   "reading": null,
+   "query": "～といってよい / ～といっていい / ～といってもいい / ～ということができる",
+   "ambiguous": false
+  },
+  {
+   "expression": "～けれども",
+   "note": "<单纯接续>",
+   "reading": null,
+   "query": "～けれども / ～けれど / ～けど",
+   "ambiguous": true
+  },
+  {
+   "expression": "～なり（～なり）",
+   "note": "<二者择一>",
+   "reading": null,
+   "query": "[N]なり[N]なり / [V基本]なり[V基本]なり / [N]なり / [V基本]なり",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｖねばならない",
+   "note": "<义务>",
+   "reading": null,
+   "query": "[Vない]ねばならない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～とすれば",
+   "note": "<条件>",
+   "reading": null,
+   "ambiguous": false
+  },
+  {
+   "expression": "～というと",
+   "note": "<设问>",
+   "reading": null,
+   "query": "[N]というと / [用連体]というと",
+   "ambiguous": true
+  },
+  {
+   "expression": "だけ",
+   "note": "<响应程度>",
+   "reading": null,
+   "query": "[V基本]だけ / [Vない]だけ / [A連体]だけ",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｖるのだった",
+   "note": null,
+   "reading": null,
+   "query": "[V基本]のだった",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｎじゃ（では）あるまいし",
+   "note": "<否定性原因>",
+   "reading": null,
+   "query": "[N]じゃあるまいし / [N]ではあるまいし",
+   "ambiguous": false
+  },
+  {
+   "expression": "～くせに",
+   "note": "<转折>",
+   "reading": null,
+   "query": "[N]のくせに / [用連体]くせに",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖてばかりだ／ばかりいる",
+   "note": "<限定状态>",
+   "reading": null,
+   "query": "[Vて]ばかりだ / [Vて]ばかりいる",
+   "ambiguous": false
+  },
+  {
+   "expression": "ーっぱなし",
+   "note": "<放任>",
+   "reading": null,
+   "query": "[Vます]っぱなし",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖずにはいられない",
+   "note": "<不由自主>",
+   "reading": null,
+   "query": "[Vない]ずにはいられない",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖきる／きれる／きれない",
+   "note": "<动作彻底与否>",
+   "reading": null,
+   "query": "[Vます]きる / [Vます]きれる / [Vます]きれない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～といえば～",
+   "note": "<让步>",
+   "reading": null,
+   "query": "[N]といえば[N] / [A2]といえば[A2] / [V連体]といえば[V連体] / [A連体]といえば[A連体]",
+   "ambiguous": true
+  },
+  {
+   "expression": "～ものだ",
+   "note": "<回顾、感叹>",
+   "reading": null,
+   "query": "[Vた]ものだ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎをもって",
+   "note": "<手段、方式>",
+   "reading": null,
+   "query": "[N]をもって",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎ／Ｖがちだ",
+   "note": "<容易出现的情况>",
+   "reading": null,
+   "query": "[N]がちだ / [Vます]がちだ / [N]がちな / [Vます]がちな / [N]がちなで / [Vます]がちで / [N]がちに / [Vます]がちに",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖてこそ",
+   "note": "<凸显>",
+   "reading": null,
+   "query": "[Vて]こそ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎに基づいて／に基づき",
+   "note": "<基准>",
+   "reading": null,
+   "query": "[N]に基づいて / [N]に基づき",
+   "ambiguous": false
+  },
+  {
+   "expression": "とても～ない",
+   "note": "<否定可能性>",
+   "reading": null,
+   "query": "とても[Vない形]",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｖようがない／ようもない",
+   "note": "<无法>",
+   "reading": null,
+   "query": "[Vます]ようがない / [Vます]ようもない",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎの／Aところ（を）",
+   "note": "<对方所处的状态>",
+   "reading": null,
+   "query": "[N]のところ / [N]のところを / [A連体]ところ / [N]ところを",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｎ向け",
+   "note": "<对象>",
+   "reading": null,
+   "query": "[N]向け",
+   "ambiguous": false
+  },
+  {
+   "expression": "さえ～ば",
+   "note": "<充分条件>",
+   "reading": null,
+   "query": "[N]さえ[Vば] / [N]さえ[Aば] / [Vます]さえすれば / [N]さえすれば / [Vて]さえいれば / [A1く]さえあれば / [Aて]さえあれば",
+   "ambiguous": false
+  },
+  {
+   "expression": "ーっぽい",
+   "note": "<性质、倾向>",
+   "reading": null,
+   "query": "[N]っぽい / [Vます]っぽい",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖてからでないと",
+   "note": "<必要条件>",
+   "reading": null,
+   "query": "[Vて]からでないと",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｖかける",
+   "note": "<动作的阶段>",
+   "reading": null,
+   "query": "[Vます]かける",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖたとたん（に）",
+   "note": "<契机出现>",
+   "reading": null,
+   "query": "[Vた]とたん / [Vた]とたんに",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ことに",
+   "note": "<主观评价>",
+   "reading": null,
+   "query": "[A連体]ことに / [Vた]ことに",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｖ（よ）うものなら",
+   "note": "<条件>",
+   "reading": null,
+   "query": "[V意向]ものなら",
+   "ambiguous": true
+  },
+  {
+   "expression": "～に決まっている",
+   "note": "<确信、断定>",
+   "reading": null,
+   "query": "[N]に決まっている / [A2]に決まっている / [用連体]に決まっている",
+   "ambiguous": false
+  },
+  {
+   "expression": "～だけあって",
+   "note": "<成正比的因果关系>",
+   "reading": null,
+   "query": "[N]だけあって / [用連体]だけあって",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖつつ",
+   "note": "<同时进行><转折>",
+   "reading": null,
+   "query": "[Vます]つつ",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎに関する／に関して",
+   "note": "<内容>",
+   "reading": null,
+   "query": "[N]に関する / [N]に関して",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｎに応じて",
+   "note": "<根据>",
+   "reading": null,
+   "query": "[N]に応じて",
+   "ambiguous": false
+  },
+  {
+   "expression": "から",
+   "note": "<根据、起因>",
+   "reading": null,
+   "query": "[N]から",
+   "ambiguous": true
+  },
+  {
+   "expression": "～にすぎない",
+   "note": "<程度低>",
+   "reading": null,
+   "query": "[N]にすぎない / [A2]にすぎない / [用連体]にすぎない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～とともに",
+   "note": "<变化>",
+   "reading": null,
+   "query": "[N]とともに / [V基本]とともに",
+   "ambiguous": false
+  },
+  {
+   "expression": "すら",
+   "note": "<凸显极端事例>",
+   "reading": null,
+   "query": "[N]すら / [N]にすら / [N]ですら / [N]とすら",
+   "ambiguous": false
+  },
+  {
+   "expression": "～にちがいない",
+   "note": "<有把握的判断>",
+   "reading": null,
+   "query": "[N]にちがいない / [N]であるにちがいない / [A2]にちがいない / [A2]であるにちがいない / [用連体]にちがいない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～まま",
+   "note": "<保持原状>",
+   "reading": null,
+   "query": "[N]のまま / [A連体]まま / [Vた]まま / [Vない形]まま",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖかねない",
+   "note": "<可能性>",
+   "reading": null,
+   "query": "[Vます]かねない",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖる一方だ",
+   "note": "<不断增强的势头>",
+   "reading": null,
+   "query": "[N]一方だ / [V基本]一方だ",
+   "ambiguous": true
+  },
+  {
+   "expression": "～以上（は）",
+   "note": "<推理的根据>",
+   "reading": null,
+   "query": "[N]である以上 / [A2]である以上 / [用連体]以上 / [N]である以上は / [A2]である以上は / [用連体]以上は",
+   "ambiguous": false
+  },
+  {
+   "expression": "～に伴って／に伴う",
+   "note": "<伴随变化>",
+   "reading": null,
+   "query": "[N]に伴って / [N]に伴う / [V基本]に伴って / [V基本]に伴う / [V基本]のに伴って / [V基本]のに伴う",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ないことはない",
+   "note": "<双重否定>",
+   "reading": null,
+   "query": "[Vない形]ことはない / [A1ない]ことはない / [A2]ではないことはない",
+   "ambiguous": false
+  },
+  {
+   "expression": "～もの",
+   "note": "<强调原因、理由>",
+   "reading": null,
+   "query": "～もの / ～もん",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｎったら",
+   "note": "<（负面）评价的对象>",
+   "reading": null,
+   "query": "[N]ったら",
+   "ambiguous": false
+  },
+  {
+   "expression": "～のみならず",
+   "note": "<范围>",
+   "reading": null,
+   "query": "[N]であるのみならず / [A2]であるのみならず / [用連体]のみならず",
+   "ambiguous": false
+  },
+  {
+   "expression": "Ｖつつある",
+   "note": "<持续变化>",
+   "reading": null,
+   "query": "[Vます]つつある",
+   "ambiguous": false
+  },
+  {
+   "expression": "～こともあり／こともあって",
+   "note": "<原因>",
+   "reading": null,
+   "query": "[用連体]こともあって / [N]ということもあって / [用連体]こともあり / [N]ということもあり",
+   "ambiguous": false
+  },
+  {
+   "expression": "ーぶり",
+   "note": "<状态>",
+   "reading": null,
+   "query": "[N]ぶり / [Vます]ぶり",
+   "ambiguous": false
+  },
+  {
+   "expression": "～ものの",
+   "note": "<转折>",
+   "reading": null,
+   "query": "[用連体]ものの",
+   "ambiguous": true
+  },
+  {
+   "expression": "～上で",
+   "note": "<判断成立的范围>",
+   "reading": null,
+   "query": "[N]の上で / [V基本]上で",
+   "ambiguous": true
+  },
+  {
+   "expression": "Ｎに代わって／に代わり",
+   "note": "<代替>",
+   "reading": null,
+   "query": "[N]に代わって / [N]に代わり",
+   "ambiguous": false
+  }
+ ]
+}

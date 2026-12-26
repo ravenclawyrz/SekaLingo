@@ -1,0 +1,23 @@
+{
+  "rules": [
+    {"contracted": "じゃない", "full": "ではない"},
+    {"contracted": "じゃ", "full": "では"},
+    {"contracted": "ちゃう", "full": "てしまう"},
+    {"contracted": "ちゃった", "full": "てしまった"},
+    {"contracted": "ちゃ", "full": "ては"},
+    {"contracted": "なきゃ", "full": "なければ"},
+    {"contracted": "なくちゃ", "full": "なくては"},
+    {"contracted": "って", "full": "という"},
+    {"contracted": "って", "full": "と"},
+    {"contracted": "とく", "full": "ておく"},
+    {"contracted": "んだ", "full": "のだ"},
+    {"contracted": "んです", "full": "のです"},
+    {"contracted": "んじゃない", "full": "のではない"},
+    {"contracted": "ん", "full": "の"},
+    {"contracted": "じゃん", "full": "じゃない"},
+    {"contracted": "すりゃ", "full": "すれば"},
+    {"contracted": "くりゃ", "full": "くれば"},
+    {"contracted": "なりゃ", "full": "なれば"},
+    {"contracted": "ありゃ", "full": "あれば"}
+  ]
+}

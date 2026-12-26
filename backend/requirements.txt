@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+requests>=2.31
+pytest>=8.0
+httpx>=0.27
+# Optional dependencies (the app auto-degrades if they fail to install):
+# fugashi[unidic-lite]>=1.3
+# japanese-verb-conjugator-v2>=1.0

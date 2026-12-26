@@ -1,0 +1,530 @@
+{
+ "id": "builtin_n4",
+ "name": "N4 语法",
+ "description": "N4 语法（数据来源：OpenJLPT，CC BY-SA 4.0，完整条目；可在软件中编辑增补）",
+ "builtin": true,
+ "source": {
+  "name": "OpenJLPT",
+  "license": "CC BY-SA 4.0",
+  "url": "https://github.com/evanclan/OpenJLPT"
+ },
+ "entries": [
+  {
+   "expression": "あげる / くれる / もらう",
+   "note": "give (to someone else); give (to me or my group); receive",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜てあげる",
+   "note": "do something for someone (as a favor)",
+   "query": "[Vて]あげる"
+  },
+  {
+   "expression": "〜てくれる",
+   "note": "someone does something for me (or my group)",
+   "query": "[Vて]くれる"
+  },
+  {
+   "expression": "〜てもらう",
+   "note": "have someone do something (for me); get someone to do",
+   "query": "[Vて]もらう"
+  },
+  {
+   "expression": "〜てくださる / 〜ていただく",
+   "note": "(honorific) someone kindly does for me; (humble) I receive the favor of someone doing",
+   "query": "[Vて]くださる / [Vて]いただく"
+  },
+  {
+   "expression": "〜ていく",
+   "note": "do something and go; go on doing (from now into the future)",
+   "query": "[Vて]いく"
+  },
+  {
+   "expression": "〜てくる",
+   "note": "do something and come back; come doing; (change) up to now; start to",
+   "query": "[Vて]くる"
+  },
+  {
+   "expression": "〜てしまう / 〜ちゃう",
+   "note": "finish completely; do by accident; end up doing (with regret)",
+   "query": "[Vて]しまう / 〜ちゃう"
+  },
+  {
+   "expression": "〜ておく",
+   "note": "do in advance (to prepare); do and leave as is",
+   "query": "[Vて]おく"
+  },
+  {
+   "expression": "〜てみる",
+   "note": "try doing (to see what it is like)",
+   "query": "[Vて]みる"
+  },
+  {
+   "expression": "〜てある",
+   "note": "has been done (and stays that way); resulting state of a deliberate action",
+   "query": "[Vて]ある"
+  },
+  {
+   "expression": "〜とき",
+   "note": "when; at the time when",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜間 / 〜間に",
+   "note": "while; during (the whole time); at some point during",
+   "reading": "〜あいだ / 〜あいだに",
+   "query": "[用連体]間 / 〜間に",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜そうだ（appearance）",
+   "note": "looks like; seems; looks about to",
+   "query": "[Vます]そうだ / [A1語幹]そうだ"
+  },
+  {
+   "expression": "〜そうだ（hearsay）",
+   "note": "I heard that; they say that",
+   "query": "[V基本]そうだ / [Vた]そうだ / [A1]そうだ"
+  },
+  {
+   "expression": "〜らしい（hearsay/conjecture）",
+   "note": "apparently; it seems; I hear",
+   "query": "[V基本]らしい / [Vた]らしい / [A1]らしい"
+  },
+  {
+   "expression": "〜ようだ",
+   "note": "it seems; it appears (judging from evidence)",
+   "query": "[用連体]ようだ"
+  },
+  {
+   "expression": "〜みたい",
+   "note": "seems like; looks like; like (casual)",
+   "query": "[用連体]みたい"
+  },
+  {
+   "expression": "〜すぎる",
+   "note": "too; too much; excessively",
+   "query": "[Vます]すぎる / [A1語幹]すぎる"
+  },
+  {
+   "expression": "〜方",
+   "note": "how to; way of doing",
+   "reading": "〜かた",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜中",
+   "note": "in the middle of; during (ちゅう); throughout; all over (じゅう)",
+   "reading": "〜ちゅう / 〜じゅう",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜つもり",
+   "note": "intend to; plan to",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜予定",
+   "note": "plan to; be scheduled to",
+   "reading": "〜よてい",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ことにする",
+   "note": "decide to",
+   "query": "[V基本]ことにする / [Vない形]ことにする"
+  },
+  {
+   "expression": "〜ことになる",
+   "note": "it has been decided that; it turns out that",
+   "query": "[V基本]ことになる / [Vない形]ことになる"
+  },
+  {
+   "expression": "〜ことができる",
+   "note": "can; be able to; be possible to",
+   "query": "[用連体]ことができる"
+  },
+  {
+   "expression": "〜える / 〜られる（potential）",
+   "note": "can; be able to (potential form)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜れる / 〜られる（passive）",
+   "note": "be done (by someone); passive voice",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜せる / 〜させる",
+   "note": "make someone do; let someone do (causative)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜せられる / 〜させられる",
+   "note": "be made to do (against one's will)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜おう / 〜よう",
+   "note": "let's (casual); I'll (volitional form)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜(よ)うと思う",
+   "note": "be thinking of doing; plan to",
+   "reading": "〜(よ)うとおもう",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜え / 〜ろ",
+   "note": "do it! (imperative form; blunt command)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜な（prohibition）",
+   "note": "don't! (strong prohibition)",
+   "query": "[V基本]な",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜なさい",
+   "note": "do (instruction from a parent, teacher, etc.)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ば",
+   "note": "if",
+   "query": "[Vば]"
+  },
+  {
+   "expression": "〜たら",
+   "note": "if; when; after",
+   "query": "[Vたら]"
+  },
+  {
+   "expression": "〜なら",
+   "note": "if (it's the case that); if you're talking about",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜と（conditional）",
+   "note": "when; if; whenever (natural or automatic result)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ても / 〜でも",
+   "note": "even if; even though",
+   "query": "[Vて]も / 〜でも",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜のに（although）",
+   "note": "although; even though (with surprise or dissatisfaction)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜のに（purpose）",
+   "note": "for; in order to (with use, time or cost)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ので",
+   "note": "because; since",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜て（reason）",
+   "note": "because; so (cause of a feeling or state)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜し",
+   "note": "and what's more; and besides (listing reasons)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜けど / 〜けれども",
+   "note": "but; although; (soft lead-in)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ために",
+   "note": "in order to; for (the sake of); because of",
+   "query": "[V基本]ために / [Vた]ために"
+  },
+  {
+   "expression": "〜ように（purpose）",
+   "note": "so that; in order that",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ようにする",
+   "note": "try to; make sure to; make a habit of",
+   "query": "[V基本]ようにする / [Vない形]ようにする"
+  },
+  {
+   "expression": "〜ようになる",
+   "note": "come to; reach the point where (change in ability or habit)",
+   "query": "[V基本]ようになる / [Vない形]ようになる"
+  },
+  {
+   "expression": "〜てほしい",
+   "note": "want someone to do",
+   "query": "[Vて]ほしい"
+  },
+  {
+   "expression": "〜たがる",
+   "note": "(someone else) wants to",
+   "query": "[Vます]たがる"
+  },
+  {
+   "expression": "〜がる",
+   "note": "(someone else) feels; shows signs of feeling",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜かもしれない",
+   "note": "might; may; possibly",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜だろう",
+   "note": "probably; I suppose (plain form of でしょう)",
+   "query": "[Vた]だろう"
+  },
+  {
+   "expression": "〜はずだ",
+   "note": "should be; is expected to (based on reasoning)",
+   "query": "[用連体]はずだ"
+  },
+  {
+   "expression": "〜はずがない",
+   "note": "can't be; there's no way that",
+   "query": "[用連体]はずがない"
+  },
+  {
+   "expression": "〜んです / 〜のです",
+   "note": "it's that ...; (explaining or asking for an explanation)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜かどうか",
+   "note": "whether or not",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜か（embedded question）",
+   "note": "embedded question (what, where, who, etc.)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜と思う",
+   "note": "I think that",
+   "reading": "〜とおもう",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜と言う",
+   "note": "say that; tell (quotation)",
+   "reading": "〜という",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜しか〜ない",
+   "note": "only; nothing but",
+   "query": "[N]しか〜[Vない]"
+  },
+  {
+   "expression": "〜ばかり",
+   "note": "nothing but; only; all",
+   "query": "[用連体]ばかり"
+  },
+  {
+   "expression": "〜たばかり",
+   "note": "have just done",
+   "query": "[Vた]ばかり"
+  },
+  {
+   "expression": "〜ところだ",
+   "note": "be about to; be in the middle of; have just done",
+   "query": "[用連体]ところだ",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜やすい / 〜にくい",
+   "note": "easy to; hard to",
+   "query": "[Vます]やすい / 〜にくい"
+  },
+  {
+   "expression": "〜始める / 〜終わる / 〜続ける",
+   "note": "start doing; finish doing; keep doing",
+   "reading": "〜はじめる / 〜おわる / 〜つづける",
+   "query": "[Vます]始める / 〜終わる / 〜続ける"
+  },
+  {
+   "expression": "〜出す",
+   "note": "suddenly start doing; burst out",
+   "reading": "〜だす",
+   "query": "[Vます]出す"
+  },
+  {
+   "expression": "〜ほど〜ない",
+   "note": "not as ... as",
+   "query": "[用連体]ほど〜[A1]ない"
+  },
+  {
+   "expression": "なかなか〜ない",
+   "note": "not easily; just won't; not readily",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ずつ",
+   "note": "each; at a time; little by little",
+   "query": "[N]ずつ"
+  },
+  {
+   "expression": "〜も（emphasis）",
+   "note": "as many as; as much as; (with a negative) not even one",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜までに",
+   "note": "by (a deadline); before",
+   "query": "[N]までに"
+  },
+  {
+   "expression": "〜ことがある",
+   "note": "sometimes; there are times when",
+   "query": "[V基本]ことがある / [Vた]ことがある"
+  },
+  {
+   "expression": "〜ないといけない / 〜なくちゃ",
+   "note": "have to; must (conversational)",
+   "query": "[Vない]ないといけない / 〜なくちゃ"
+  },
+  {
+   "expression": "〜させてください",
+   "note": "please let me (do)",
+   "ambiguous": true
+  },
+  {
+   "expression": "尊敬語",
+   "note": "honorific verbs; respectful language for others' actions",
+   "reading": "そんけいご",
+   "ambiguous": true
+  },
+  {
+   "expression": "謙譲語",
+   "note": "humble verbs; modest language for one's own actions",
+   "reading": "けんじょうご",
+   "ambiguous": true
+  },
+  {
+   "expression": "お〜になる",
+   "note": "(honorific) someone respected does",
+   "ambiguous": true
+  },
+  {
+   "expression": "お〜する",
+   "note": "(humble) I do (for someone respected)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜でございます",
+   "note": "is; am; are (very polite copula)",
+   "query": "[N]でございます"
+  },
+  {
+   "expression": "〜ても構わない",
+   "note": "don't mind if; it's fine if",
+   "reading": "〜てもかまわない",
+   "query": "[Vて]も構わない"
+  },
+  {
+   "expression": "〜の / 〜こと（nominalizer）",
+   "note": "the act of doing (turns a verb phrase into a noun)",
+   "query": "[用連体]の / [用連体]こと"
+  },
+  {
+   "expression": "〜ばよかった",
+   "note": "should have (done); I wish I had",
+   "query": "[Vば]よかった"
+  },
+  {
+   "expression": "〜たらどう",
+   "note": "why don't you ...?; how about ...?",
+   "query": "[Vたら]どう"
+  },
+  {
+   "expression": "〜ほうがいい",
+   "note": "had better; should",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜とか〜とか",
+   "note": "things like A and B; A, B and so on (casual)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜など",
+   "note": "etc.; and so on; such as",
+   "query": "[N]など"
+  },
+  {
+   "expression": "〜でも（suggestion）",
+   "note": "or something (softening a suggestion)",
+   "query": "[N]でも",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜さ",
+   "note": "-ness (turns an adjective into a noun of degree)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜目",
+   "note": "-th (ordinal: first, second, third ...)",
+   "reading": "〜め",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜おきに",
+   "note": "every other; at intervals of",
+   "query": "[N]おきに"
+  },
+  {
+   "expression": "〜くする / 〜にする（make）",
+   "note": "make (something) ...; change something to a state",
+   "query": "[A1く]する / [A2に]する"
+  },
+  {
+   "expression": "〜がする",
+   "note": "(a smell, sound, taste or feeling) is perceived",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜かな / 〜かしら",
+   "note": "I wonder",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜てくれませんか / 〜ていただけませんか",
+   "note": "could you please ...? (polite request)",
+   "query": "[Vて]くれませんか / [Vて]いただけませんか"
+  },
+  {
+   "expression": "〜ないで",
+   "note": "without doing; instead of doing",
+   "query": "[Vない]ないで"
+  }
+ ]
+}

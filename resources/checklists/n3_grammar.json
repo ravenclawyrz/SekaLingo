@@ -1,0 +1,554 @@
+{
+ "id": "builtin_n3",
+ "name": "N3 语法",
+ "description": "N3 语法（数据来源：OpenJLPT，CC BY-SA 4.0，完整条目；可在软件中编辑增补）",
+ "builtin": true,
+ "source": {
+  "name": "OpenJLPT",
+  "license": "CC BY-SA 4.0",
+  "url": "https://github.com/evanclan/OpenJLPT"
+ },
+ "entries": [
+  {
+   "expression": "〜わけだ",
+   "note": "no wonder; that's why; it follows that",
+   "query": "[用連体]わけだ"
+  },
+  {
+   "expression": "〜わけではない",
+   "note": "it doesn't mean that; it's not that; not necessarily",
+   "query": "[用連体]わけではない"
+  },
+  {
+   "expression": "〜わけがない",
+   "note": "there's no way that; cannot possibly",
+   "query": "[用連体]わけがない"
+  },
+  {
+   "expression": "〜わけにはいかない",
+   "note": "can't afford to; can't very well; must not (for social or moral reasons)",
+   "query": "[V基本]わけにはいかない"
+  },
+  {
+   "expression": "〜ものだ",
+   "note": "it's natural that; one should; used to (nostalgia); how ...! (deep feeling)",
+   "query": "[用連体]ものだ",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ものではない",
+   "note": "one shouldn't; it's not right to",
+   "query": "[用連体]ものではない",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜もの / 〜もん",
+   "note": "because (casual excuse or self-justification)",
+   "query": "[用連体]もの / 〜もん",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ものだから / 〜もので",
+   "note": "because; since (explaining or excusing a situation)",
+   "query": "[用連体]ものだから / 〜もので",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ことだ",
+   "note": "should; the best thing is to (advice)",
+   "query": "[V基本]ことだ / [Vない形]ことだ",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ことはない",
+   "note": "there's no need to; don't have to",
+   "query": "[V基本]ことはない"
+  },
+  {
+   "expression": "〜ことにしている",
+   "note": "make it a rule to; make a point of",
+   "query": "[V基本]ことにしている"
+  },
+  {
+   "expression": "〜ことになっている",
+   "note": "it has been arranged that; it's the rule that; be supposed to",
+   "query": "[V基本]ことになっている"
+  },
+  {
+   "expression": "〜こと（instruction）",
+   "note": "must; do (written rule or instruction)",
+   "query": "[V基本]ことだ / [Vない形]ことだ",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ように言う / 〜ように頼む",
+   "note": "tell someone to do; ask someone to do (reported command or request)",
+   "reading": "〜ようにいう / 〜ようにたのむ",
+   "query": "[用連体]ように言う / 〜ように頼む"
+  },
+  {
+   "expression": "〜ようとする",
+   "note": "try to; attempt to; be about to",
+   "query": "[V意向]とする"
+  },
+  {
+   "expression": "〜そうにない / 〜そうもない",
+   "note": "unlikely to; doesn't look like it will",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜一方だ",
+   "note": "keep on -ing; more and more (change in one direction)",
+   "reading": "〜いっぽうだ",
+   "query": "[用連体]一方だ"
+  },
+  {
+   "expression": "〜一方で",
+   "note": "while; on the other hand; at the same time",
+   "reading": "〜いっぽうで",
+   "query": "[用連体]一方で"
+  },
+  {
+   "expression": "〜に対して",
+   "note": "toward; against; in contrast to",
+   "reading": "〜にたいして",
+   "query": "[N]に対して"
+  },
+  {
+   "expression": "〜について",
+   "note": "about; concerning; regarding",
+   "query": "[N]について"
+  },
+  {
+   "expression": "〜によって / 〜による",
+   "note": "by (agent); by means of; due to; depending on",
+   "query": "[N]によって / 〜による"
+  },
+  {
+   "expression": "〜によると / 〜によれば",
+   "note": "according to",
+   "query": "[N]によると / 〜によれば"
+  },
+  {
+   "expression": "〜ばかりでなく",
+   "note": "not only ... but also",
+   "query": "[用連体]ばかりでなく / [N]ばかりでなく"
+  },
+  {
+   "expression": "〜だけでなく",
+   "note": "not only ... but also",
+   "query": "[用連体]だけでなく"
+  },
+  {
+   "expression": "〜も〜ば〜も",
+   "note": "both ... and ...; not only ... but also",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜らしい（typical of）",
+   "note": "typical of; befitting; truly like",
+   "query": "[N]らしい / [A1語幹]らしい"
+  },
+  {
+   "expression": "〜っぽい",
+   "note": "-ish; -like; tends to (casual)",
+   "query": "[Vます]っぽい / [N]っぽい"
+  },
+  {
+   "expression": "〜的",
+   "note": "-ic; -al; in terms of",
+   "reading": "〜てき",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ような / 〜ように（like）",
+   "note": "like; as; such as",
+   "query": "[N]のような / [N]のように"
+  },
+  {
+   "expression": "まるで〜ようだ",
+   "note": "just like; as if",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜に違いない",
+   "note": "must be; surely; no doubt",
+   "reading": "〜にちがいない",
+   "query": "[用連体]に違いない / [N]に違いない"
+  },
+  {
+   "expression": "〜に決まっている",
+   "note": "certainly; is bound to; of course",
+   "reading": "〜にきまっている",
+   "query": "[用連体]に決まっている / [N]に決まっている"
+  },
+  {
+   "expression": "〜気がする",
+   "note": "have a feeling that; feel like",
+   "reading": "〜きがする",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ずに",
+   "note": "without doing",
+   "query": "[Vない]ずに"
+  },
+  {
+   "expression": "〜まま",
+   "note": "as it is; unchanged; while still (in a state)",
+   "query": "[用連体]まま / [N]のまま"
+  },
+  {
+   "expression": "〜うちに",
+   "note": "while (before it changes); before it's too late; in the course of",
+   "query": "[用連体]うちに / [N]のうちに"
+  },
+  {
+   "expression": "〜ところに / 〜ところへ / 〜ところを",
+   "note": "just when; at the moment (someone arrives or something interrupts)",
+   "query": "[用連体]ところに / 〜ところへ / 〜ところを",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ば〜ほど",
+   "note": "the more ... the more",
+   "query": "[Vば]〜[A1]ほど / [Vば]〜[用連体]ほど"
+  },
+  {
+   "expression": "〜ほど",
+   "note": "to the extent that; so ... that",
+   "query": "[用連体]ほど / [N]ほど"
+  },
+  {
+   "expression": "〜くらい / 〜ぐらい（extent）",
+   "note": "to the extent that; so ... that; at least (something minimal)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜さえ",
+   "note": "even",
+   "query": "[N]さえ"
+  },
+  {
+   "expression": "〜さえ〜ば",
+   "note": "if only; as long as; provided that",
+   "query": "[N]さえ[Vば] / [Vます]さえすれば"
+  },
+  {
+   "expression": "〜こそ",
+   "note": "precisely; it is ... that; (strong emphasis)",
+   "query": "[N]こそ"
+  },
+  {
+   "expression": "〜として",
+   "note": "as; in the role or capacity of",
+   "query": "[N]として"
+  },
+  {
+   "expression": "〜にとって",
+   "note": "for; to (from the standpoint of)",
+   "query": "[N]にとって"
+  },
+  {
+   "expression": "〜にしては",
+   "note": "for (considering it's); unexpectedly for",
+   "query": "[用連体]にしては / [N]にしては",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜にしても",
+   "note": "even if; even considering; granted that",
+   "query": "[用連体]にしても / [N]にしても"
+  },
+  {
+   "expression": "〜に関して / 〜に関する",
+   "note": "regarding; concerning; related to",
+   "reading": "〜にかんして / 〜にかんする",
+   "query": "[N]に関して / 〜に関する"
+  },
+  {
+   "expression": "〜に比べて",
+   "note": "compared to; in comparison with",
+   "reading": "〜にくらべて",
+   "query": "[N]に比べて"
+  },
+  {
+   "expression": "〜に代わって",
+   "note": "instead of; on behalf of; replacing",
+   "reading": "〜にかわって",
+   "query": "[N]に代わって"
+  },
+  {
+   "expression": "〜代わりに",
+   "note": "instead of; in exchange for; to make up for",
+   "reading": "〜かわりに",
+   "query": "[用連体]代わりに / [N]の代わりに"
+  },
+  {
+   "expression": "〜に従って",
+   "note": "in accordance with; following; as ... (so ...)",
+   "reading": "〜にしたがって",
+   "query": "[N]に従って / [V基本]に従って"
+  },
+  {
+   "expression": "〜につれて",
+   "note": "as (one thing changes, another changes too)",
+   "query": "[N]につれて / [V基本]につれて",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜とともに",
+   "note": "together with; along with; as; at the same time as",
+   "query": "[用連体]とともに / [N]とともに"
+  },
+  {
+   "expression": "〜たびに",
+   "note": "every time; whenever",
+   "query": "[用連体]たびに / [N]のたびに"
+  },
+  {
+   "expression": "〜ごとに",
+   "note": "every; each; at intervals of",
+   "query": "[N]ごとに",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜最中に",
+   "note": "right in the middle of; while (busy with)",
+   "reading": "〜さいちゅうに",
+   "query": "[用連体]最中に / [N]の最中に"
+  },
+  {
+   "expression": "〜ついでに",
+   "note": "while (at it); on the occasion of; since one is doing it anyway",
+   "query": "[用連体]ついでに / [N]のついでに"
+  },
+  {
+   "expression": "〜おかげで",
+   "note": "thanks to; because of (good result)",
+   "query": "[用連体]おかげで / [N]のおかげで"
+  },
+  {
+   "expression": "〜せいで",
+   "note": "because of; due to (bad result, blame)",
+   "query": "[用連体]せいで / [N]のせいで"
+  },
+  {
+   "expression": "〜たとたん / 〜たとたんに",
+   "note": "the moment; just as (something unexpected happens)",
+   "query": "[Vた]とたん / 〜たとたんに"
+  },
+  {
+   "expression": "〜たら〜た",
+   "note": "when I did A, (I found that) B; upon doing, I discovered",
+   "query": "[Vたら]〜た"
+  },
+  {
+   "expression": "〜たって / 〜だって",
+   "note": "even if; no matter (casual)",
+   "query": "[Vた]って / 〜だって",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ないことはない",
+   "note": "it's not that ... not; can if necessary; not impossible",
+   "query": "[Vない形]ことはない"
+  },
+  {
+   "expression": "〜てしょうがない / 〜てしかたがない",
+   "note": "extremely; can't help (feeling); unbearably",
+   "query": "[Vて]しょうがない / 〜てしかたがない"
+  },
+  {
+   "expression": "〜てたまらない",
+   "note": "unbearably; dying to; extremely (feeling)",
+   "query": "[Vて]たまらない / [A1く]てたまらない"
+  },
+  {
+   "expression": "〜てはじめて",
+   "note": "only after; not until",
+   "query": "[Vて]はじめて"
+  },
+  {
+   "expression": "〜てばかりいる",
+   "note": "do nothing but; keep on doing (critical)",
+   "query": "[Vて]ばかりいる"
+  },
+  {
+   "expression": "〜ばいい",
+   "note": "should; all you need to do is; I hope (with のに/けど: I wish)",
+   "query": "[Vば]ばいい"
+  },
+  {
+   "expression": "〜場合（は）",
+   "note": "in the case of; if; in the event that",
+   "reading": "〜ばあい（は）",
+   "query": "[用連体]場合（は）"
+  },
+  {
+   "expression": "〜とすれば / 〜としたら",
+   "note": "if; supposing that; assuming",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜としても",
+   "note": "even if; even supposing",
+   "query": "[用連体]としても / [N]としても"
+  },
+  {
+   "expression": "〜とか（hearsay）",
+   "note": "I heard something like; apparently",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜って",
+   "note": "(casual quotation) says that; I heard; as for; what is",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ということだ",
+   "note": "I heard that; it means that; in other words",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜というのは",
+   "note": "what is meant by ... is; ... means; the reason is",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜というより",
+   "note": "rather than; not so much A as B",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜わりに / 〜わりには",
+   "note": "considering; for (unexpectedly)",
+   "query": "[用連体]わりに / 〜わりには"
+  },
+  {
+   "expression": "〜くせに",
+   "note": "even though; despite (critical, reproachful)",
+   "query": "[用連体]くせに"
+  },
+  {
+   "expression": "〜から〜にかけて",
+   "note": "from ... through; over (a period or area)",
+   "query": "[N]から〜にかけて"
+  },
+  {
+   "expression": "〜ぶり",
+   "note": "for the first time in (a period); manner, way of doing",
+   "query": "[Vます]ぶり / [N]ぶり",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜っけ",
+   "note": "was it?; did I?; (trying to recall)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ますように",
+   "note": "I hope; may (wish, prayer)",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ふりをする",
+   "note": "pretend to; act as if",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜向き / 〜向け",
+   "note": "suitable for / aimed at; intended for",
+   "reading": "〜むき / 〜むけ",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜がち",
+   "note": "tend to; be prone to; often",
+   "query": "[Vます]がち"
+  },
+  {
+   "expression": "〜気味",
+   "note": "a touch of; slightly; somewhat (in that condition)",
+   "reading": "〜ぎみ",
+   "query": "[Vます]気味 / [N]気味"
+  },
+  {
+   "expression": "〜だらけ",
+   "note": "full of; covered with; riddled with",
+   "query": "[N]だらけ"
+  },
+  {
+   "expression": "〜切る / 〜切れない",
+   "note": "do completely; finish / can't finish; too many to",
+   "reading": "〜きる / 〜きれない",
+   "query": "[Vます]切る / 〜切れない"
+  },
+  {
+   "expression": "〜かける",
+   "note": "half-done; start to; be about to",
+   "query": "[Vます]かける"
+  },
+  {
+   "expression": "〜合う",
+   "note": "do to each other; do together",
+   "reading": "〜あう",
+   "query": "[Vます]合う"
+  },
+  {
+   "expression": "〜直す",
+   "note": "redo; do over again (to fix or improve)",
+   "reading": "〜なおす",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜づらい",
+   "note": "hard to; difficult or uncomfortable to",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜べきだ / 〜べきではない",
+   "note": "should; ought to / should not",
+   "query": "[用連体]べきだ / 〜べきではない"
+  },
+  {
+   "expression": "〜ほど〜はない",
+   "note": "nothing is as ... as; there's no ... like",
+   "query": "[N]ほど〜はない"
+  },
+  {
+   "expression": "〜しかない",
+   "note": "have no choice but to; can only",
+   "query": "[N]しかない"
+  },
+  {
+   "expression": "〜まで（even）",
+   "note": "even (an extreme case)",
+   "query": null,
+   "ambiguous": true
+  },
+  {
+   "expression": "〜ところだった",
+   "note": "almost; nearly (but didn't)",
+   "query": "[用連体]ところだった",
+   "ambiguous": true
+  },
+  {
+   "expression": "〜からといって",
+   "note": "just because (... doesn't mean); simply because",
+   "query": "[用連体]からといって"
+  },
+  {
+   "expression": "〜とおりに / 〜どおりに",
+   "note": "as; in the way that; exactly as",
+   "query": "[用連体]とおりに / 〜どおりに"
+  },
+  {
+   "expression": "〜なんか / 〜なんて",
+   "note": "things like; the likes of (dismissive or humble); how ...! (surprise)",
+   "ambiguous": true
+  }
+ ]
+}

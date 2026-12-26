@@ -1,0 +1,3163 @@
+{
+ "id": "n4_vocab",
+ "name": "N4 词汇",
+ "description": "JLPT N4 词汇（OpenJLPT 数据集，630 词）",
+ "builtin": true,
+ "source": {
+  "name": "OpenJLPT",
+  "license": "CC BY-SA 4.0",
+  "url": "https://github.com/evanclan/OpenJLPT"
+ },
+ "entries": [
+  {
+   "expression": "あ",
+   "note": "Ah",
+   "reading": "あ"
+  },
+  {
+   "expression": "ああ",
+   "note": "like that",
+   "reading": "ああ"
+  },
+  {
+   "expression": "あいさつする",
+   "note": "to greet",
+   "reading": "あいさつする"
+  },
+  {
+   "expression": "間",
+   "note": "a space",
+   "reading": "あいだ"
+  },
+  {
+   "expression": "合う",
+   "note": "to match",
+   "reading": "あう"
+  },
+  {
+   "expression": "あかちゃん",
+   "note": "infant",
+   "reading": "あかちゃん"
+  },
+  {
+   "expression": "上がる",
+   "note": "to rise",
+   "reading": "あがる"
+  },
+  {
+   "expression": "赤ん坊",
+   "note": "baby",
+   "reading": "あかんぼう"
+  },
+  {
+   "expression": "空く",
+   "note": "to open；to become empty",
+   "reading": "あく"
+  },
+  {
+   "expression": "アクセサリー",
+   "note": "accessory",
+   "reading": "アクセサリー"
+  },
+  {
+   "expression": "浅い",
+   "note": "shallow；superficial",
+   "reading": "あさい"
+  },
+  {
+   "expression": "味",
+   "note": "flavour",
+   "reading": "あじ"
+  },
+  {
+   "expression": "アジア",
+   "note": "Asia",
+   "reading": "アジア"
+  },
+  {
+   "expression": "明日",
+   "note": "tomorrow",
+   "reading": "あす"
+  },
+  {
+   "expression": "遊び",
+   "note": "play",
+   "reading": "あそび"
+  },
+  {
+   "expression": "集まる",
+   "note": "to gather",
+   "reading": "あつまる"
+  },
+  {
+   "expression": "集める",
+   "note": "to collect something",
+   "reading": "あつめる"
+  },
+  {
+   "expression": "アナウンサー",
+   "note": "announcer",
+   "reading": "アナウンサー"
+  },
+  {
+   "expression": "アフリカ",
+   "note": "Africa",
+   "reading": "アフリカ"
+  },
+  {
+   "expression": "アメリカ",
+   "note": "America",
+   "reading": "アメリカ"
+  },
+  {
+   "expression": "謝る",
+   "note": "to apologize",
+   "reading": "あやまる"
+  },
+  {
+   "expression": "アルコール",
+   "note": "alcohol",
+   "reading": "アルコール"
+  },
+  {
+   "expression": "アルバイト",
+   "note": "part-time job",
+   "reading": "アルバイト"
+  },
+  {
+   "expression": "安心",
+   "note": "relief",
+   "reading": "あんしん"
+  },
+  {
+   "expression": "安全",
+   "note": "safety",
+   "reading": "あんぜん"
+  },
+  {
+   "expression": "あんな",
+   "note": "such",
+   "reading": "あんな"
+  },
+  {
+   "expression": "案内",
+   "note": "to guide",
+   "reading": "あんない"
+  },
+  {
+   "expression": "以下",
+   "note": "less than",
+   "reading": "いか"
+  },
+  {
+   "expression": "以外",
+   "note": "with the exception of",
+   "reading": "いがい"
+  },
+  {
+   "expression": "医学",
+   "note": "medical science",
+   "reading": "いがく"
+  },
+  {
+   "expression": "生きる",
+   "note": "to live",
+   "reading": "いきる"
+  },
+  {
+   "expression": "意見",
+   "note": "opinion",
+   "reading": "いけん"
+  },
+  {
+   "expression": "石",
+   "note": "stone",
+   "reading": "いし"
+  },
+  {
+   "expression": "いじめる",
+   "note": "to tease",
+   "reading": "いじめる"
+  },
+  {
+   "expression": "以上",
+   "note": "more than；this is all",
+   "reading": "いじょう"
+  },
+  {
+   "expression": "急ぐ",
+   "note": "to hurry",
+   "reading": "いそぐ"
+  },
+  {
+   "expression": "致す",
+   "note": "(humble) to do",
+   "reading": "いたす"
+  },
+  {
+   "expression": "いただく",
+   "note": "(humble) to receive",
+   "reading": "いただく"
+  },
+  {
+   "expression": "一度",
+   "note": "once",
+   "reading": "いちど"
+  },
+  {
+   "expression": "一生懸命",
+   "note": "with utmost effort",
+   "reading": "いっしょうけんめい"
+  },
+  {
+   "expression": "いっぱい",
+   "note": "full",
+   "reading": "いっぱい"
+  },
+  {
+   "expression": "糸",
+   "note": "thread",
+   "reading": "いと"
+  },
+  {
+   "expression": "以内",
+   "note": "within",
+   "reading": "いない"
+  },
+  {
+   "expression": "田舎",
+   "note": "countryside",
+   "reading": "いなか"
+  },
+  {
+   "expression": "祈る",
+   "note": "to pray",
+   "reading": "いのる"
+  },
+  {
+   "expression": "いらっしゃる",
+   "note": "(respectful) to be；to come or to go",
+   "reading": "いらっしゃる"
+  },
+  {
+   "expression": "植える",
+   "note": "to plant；to grow",
+   "reading": "うえる"
+  },
+  {
+   "expression": "うかがう",
+   "note": "to visit",
+   "reading": "うかがう"
+  },
+  {
+   "expression": "受付",
+   "note": "receipt",
+   "reading": "うけつけ"
+  },
+  {
+   "expression": "受ける",
+   "note": "to take a lesson or test",
+   "reading": "うける"
+  },
+  {
+   "expression": "動く",
+   "note": "to move",
+   "reading": "うごく"
+  },
+  {
+   "expression": "うそ",
+   "note": "a lie",
+   "reading": "うそ"
+  },
+  {
+   "expression": "うち",
+   "note": "within",
+   "reading": "うち"
+  },
+  {
+   "expression": "打つ",
+   "note": "to hit",
+   "reading": "うつ"
+  },
+  {
+   "expression": "美しい",
+   "note": "beautiful",
+   "reading": "うつくしい"
+  },
+  {
+   "expression": "写す",
+   "note": "to copy or photograph",
+   "reading": "うつす"
+  },
+  {
+   "expression": "移る",
+   "note": "to move house or transfer",
+   "reading": "うつる"
+  },
+  {
+   "expression": "腕",
+   "note": "arm",
+   "reading": "うで"
+  },
+  {
+   "expression": "うまい",
+   "note": "delicious",
+   "reading": "うまい"
+  },
+  {
+   "expression": "裏",
+   "note": "reverse side",
+   "reading": "うら"
+  },
+  {
+   "expression": "売り場",
+   "note": "place where things are sold",
+   "reading": "うりば"
+  },
+  {
+   "expression": "うれしい",
+   "note": "glad",
+   "reading": "うれしい"
+  },
+  {
+   "expression": "うん",
+   "note": "(informal) yes",
+   "reading": "うん"
+  },
+  {
+   "expression": "運転",
+   "note": "to drive",
+   "reading": "うんてん"
+  },
+  {
+   "expression": "運転手",
+   "note": "driver",
+   "reading": "うんてんしゅ"
+  },
+  {
+   "expression": "運動",
+   "note": "to exercise",
+   "reading": "うんどう"
+  },
+  {
+   "expression": "エスカレーター",
+   "note": "escalator",
+   "reading": "エスカレーター"
+  },
+  {
+   "expression": "枝",
+   "note": "branch；twig",
+   "reading": "えだ"
+  },
+  {
+   "expression": "選ぶ",
+   "note": "to choose",
+   "reading": "えらぶ"
+  },
+  {
+   "expression": "遠慮",
+   "note": "to be reserved；to be restrained",
+   "reading": "えんりょ"
+  },
+  {
+   "expression": "おいでになる",
+   "note": "(respectful) to be",
+   "reading": "おいでになる"
+  },
+  {
+   "expression": "お祝い",
+   "note": "congratulation",
+   "reading": "おいわい"
+  },
+  {
+   "expression": "オートバイ",
+   "note": "motorcycle",
+   "reading": "オートバイ"
+  },
+  {
+   "expression": "おかげ",
+   "note": "owing to",
+   "reading": "おかげ"
+  },
+  {
+   "expression": "おかしい",
+   "note": "strange or funny",
+   "reading": "おかしい"
+  },
+  {
+   "expression": "お金持ち",
+   "note": "rich man",
+   "reading": "おかねもち"
+  },
+  {
+   "expression": "億",
+   "note": "one hundred million",
+   "reading": "おく"
+  },
+  {
+   "expression": "屋上",
+   "note": "rooftop",
+   "reading": "おくじょう"
+  },
+  {
+   "expression": "贈り物",
+   "note": "gift",
+   "reading": "おくりもの"
+  },
+  {
+   "expression": "送る",
+   "note": "to send",
+   "reading": "おくる"
+  },
+  {
+   "expression": "遅れる",
+   "note": "to be late",
+   "reading": "おくれる"
+  },
+  {
+   "expression": "起す",
+   "note": "to wake",
+   "reading": "おこす"
+  },
+  {
+   "expression": "行う",
+   "note": "to do",
+   "reading": "おこなう"
+  },
+  {
+   "expression": "怒る",
+   "note": "to get angry；to be angry",
+   "reading": "おこる"
+  },
+  {
+   "expression": "押し入れ",
+   "note": "closet",
+   "reading": "おしいれ"
+  },
+  {
+   "expression": "お嬢さん",
+   "note": "young lady",
+   "reading": "おじょうさん"
+  },
+  {
+   "expression": "お宅",
+   "note": "(polite) your house",
+   "reading": "おたく"
+  },
+  {
+   "expression": "落ちる",
+   "note": "to fall or drop",
+   "reading": "おちる"
+  },
+  {
+   "expression": "おっしゃる",
+   "note": "(respectful) to say",
+   "reading": "おっしゃる"
+  },
+  {
+   "expression": "夫",
+   "note": "husband",
+   "reading": "おっと"
+  },
+  {
+   "expression": "おつり",
+   "note": "change from purchase；balance",
+   "reading": "おつり"
+  },
+  {
+   "expression": "音",
+   "note": "sound；note",
+   "reading": "おと"
+  },
+  {
+   "expression": "落す",
+   "note": "to drop",
+   "reading": "おとす"
+  },
+  {
+   "expression": "踊り",
+   "note": "a dance",
+   "reading": "おどり"
+  },
+  {
+   "expression": "踊る",
+   "note": "to dance",
+   "reading": "おどる"
+  },
+  {
+   "expression": "驚く",
+   "note": "to be surprised",
+   "reading": "おどろく"
+  },
+  {
+   "expression": "お祭り",
+   "note": "festival",
+   "reading": "おまつり"
+  },
+  {
+   "expression": "お見舞い",
+   "note": "calling on someone who is ill；enquiry",
+   "reading": "おみまい"
+  },
+  {
+   "expression": "お土産",
+   "note": "souvenir",
+   "reading": "おみやげ"
+  },
+  {
+   "expression": "思い出す",
+   "note": "to remember",
+   "reading": "おもいだす"
+  },
+  {
+   "expression": "思う",
+   "note": "to think；to feel",
+   "reading": "おもう"
+  },
+  {
+   "expression": "おもちゃ",
+   "note": "toy",
+   "reading": "おもちゃ"
+  },
+  {
+   "expression": "表",
+   "note": "the front",
+   "reading": "おもて"
+  },
+  {
+   "expression": "親",
+   "note": "parents",
+   "reading": "おや"
+  },
+  {
+   "expression": "泳ぎ方",
+   "note": "way of swimming",
+   "reading": "およぎかた"
+  },
+  {
+   "expression": "下りる",
+   "note": "to get off",
+   "reading": "おりる"
+  },
+  {
+   "expression": "折る",
+   "note": "to break or to fold",
+   "reading": "おる"
+  },
+  {
+   "expression": "お礼",
+   "note": "expression of gratitude",
+   "reading": "おれい"
+  },
+  {
+   "expression": "折れる",
+   "note": "to break or be folded",
+   "reading": "おれる"
+  },
+  {
+   "expression": "終わり",
+   "note": "the end",
+   "reading": "おわり"
+  },
+  {
+   "expression": "カーテン",
+   "note": "curtain",
+   "reading": "カーテン"
+  },
+  {
+   "expression": "海岸",
+   "note": "coast",
+   "reading": "かいがん"
+  },
+  {
+   "expression": "会議",
+   "note": "meeting",
+   "reading": "かいぎ"
+  },
+  {
+   "expression": "会議室",
+   "note": "meeting room",
+   "reading": "かいぎしつ"
+  },
+  {
+   "expression": "会場",
+   "note": "assembly hall or meeting place",
+   "reading": "かいじょう"
+  },
+  {
+   "expression": "会話",
+   "note": "conversation",
+   "reading": "かいわ"
+  },
+  {
+   "expression": "帰り",
+   "note": "return",
+   "reading": "かえり"
+  },
+  {
+   "expression": "変える",
+   "note": "to change",
+   "reading": "かえる"
+  },
+  {
+   "expression": "科学",
+   "note": "science",
+   "reading": "かがく"
+  },
+  {
+   "expression": "鏡",
+   "note": "mirror",
+   "reading": "かがみ"
+  },
+  {
+   "expression": "飾る",
+   "note": "to decorate",
+   "reading": "かざる"
+  },
+  {
+   "expression": "火事",
+   "note": "fire",
+   "reading": "かじ"
+  },
+  {
+   "expression": "ガス",
+   "note": "petrol",
+   "reading": "ガス"
+  },
+  {
+   "expression": "ガソリン",
+   "note": "petrol",
+   "reading": "ガソリン"
+  },
+  {
+   "expression": "ガソリンスタンド",
+   "note": "petrol station",
+   "reading": "ガソリンスタンド"
+  },
+  {
+   "expression": "堅い",
+   "note": "hard",
+   "reading": "かたい"
+  },
+  {
+   "expression": "形",
+   "note": "shape",
+   "reading": "かたち"
+  },
+  {
+   "expression": "片付ける",
+   "note": "to tidy up",
+   "reading": "かたづける"
+  },
+  {
+   "expression": "課長",
+   "note": "section manager",
+   "reading": "かちょう"
+  },
+  {
+   "expression": "勝つ",
+   "note": "to win",
+   "reading": "かつ"
+  },
+  {
+   "expression": "かっこう",
+   "note": "appearance",
+   "reading": "かっこう"
+  },
+  {
+   "expression": "家内",
+   "note": "housewife",
+   "reading": "かない"
+  },
+  {
+   "expression": "悲しい",
+   "note": "sad",
+   "reading": "かなしい"
+  },
+  {
+   "expression": "必ず",
+   "note": "certainly；necessarily",
+   "reading": "かならず"
+  },
+  {
+   "expression": "彼女",
+   "note": "she；girlfriend",
+   "reading": "かのじょ"
+  },
+  {
+   "expression": "壁",
+   "note": "wall",
+   "reading": "かべ"
+  },
+  {
+   "expression": "かまう",
+   "note": "to mind",
+   "reading": "かまう"
+  },
+  {
+   "expression": "髪",
+   "note": "hair",
+   "reading": "かみ"
+  },
+  {
+   "expression": "噛む",
+   "note": "to bite；to chew",
+   "reading": "かむ"
+  },
+  {
+   "expression": "通う",
+   "note": "to commute",
+   "reading": "かよう"
+  },
+  {
+   "expression": "ガラス",
+   "note": "a glass pane",
+   "reading": "ガラス"
+  },
+  {
+   "expression": "彼",
+   "note": "he；boyfriend",
+   "reading": "かれ"
+  },
+  {
+   "expression": "彼ら",
+   "note": "they",
+   "reading": "かれら"
+  },
+  {
+   "expression": "乾く",
+   "note": "to get dry",
+   "reading": "かわく"
+  },
+  {
+   "expression": "代わり",
+   "note": "substitute；alternate",
+   "reading": "かわり"
+  },
+  {
+   "expression": "変わる",
+   "note": "to change",
+   "reading": "かわる"
+  },
+  {
+   "expression": "考える",
+   "note": "to consider",
+   "reading": "かんがえる"
+  },
+  {
+   "expression": "関係",
+   "note": "relationship",
+   "reading": "かんけい"
+  },
+  {
+   "expression": "看護婦",
+   "note": "female nurse",
+   "reading": "かんごふ"
+  },
+  {
+   "expression": "簡単",
+   "note": "simple",
+   "reading": "かんたん"
+  },
+  {
+   "expression": "気",
+   "note": "spirit；mood",
+   "reading": "き"
+  },
+  {
+   "expression": "機会",
+   "note": "opportunity",
+   "reading": "きかい"
+  },
+  {
+   "expression": "危険",
+   "note": "danger",
+   "reading": "きけん"
+  },
+  {
+   "expression": "聞こえる",
+   "note": "to be heard",
+   "reading": "きこえる"
+  },
+  {
+   "expression": "汽車",
+   "note": "steam train",
+   "reading": "きしゃ"
+  },
+  {
+   "expression": "技術",
+   "note": "art；technology；skill",
+   "reading": "ぎじゅつ"
+  },
+  {
+   "expression": "季節",
+   "note": "season",
+   "reading": "きせつ"
+  },
+  {
+   "expression": "規則",
+   "note": "regulations",
+   "reading": "きそく"
+  },
+  {
+   "expression": "きっと",
+   "note": "surely",
+   "reading": "きっと"
+  },
+  {
+   "expression": "絹",
+   "note": "silk",
+   "reading": "きぬ"
+  },
+  {
+   "expression": "厳しい",
+   "note": "strict",
+   "reading": "きびしい"
+  },
+  {
+   "expression": "気分",
+   "note": "mood",
+   "reading": "きぶん"
+  },
+  {
+   "expression": "決まる",
+   "note": "to be decided",
+   "reading": "きまる"
+  },
+  {
+   "expression": "君",
+   "note": "(informal) You (used by men towards women)",
+   "reading": "きみ"
+  },
+  {
+   "expression": "決める",
+   "note": "to decide",
+   "reading": "きめる"
+  },
+  {
+   "expression": "気持ち",
+   "note": "feeling；mood",
+   "reading": "きもち"
+  },
+  {
+   "expression": "着物",
+   "note": "kimono",
+   "reading": "きもの"
+  },
+  {
+   "expression": "客",
+   "note": "guest；customer",
+   "reading": "きゃく"
+  },
+  {
+   "expression": "急",
+   "note": "urgent；steep",
+   "reading": "きゅう"
+  },
+  {
+   "expression": "急行",
+   "note": "speedy；express",
+   "reading": "きゅうこう"
+  },
+  {
+   "expression": "教育",
+   "note": "education",
+   "reading": "きょういく"
+  },
+  {
+   "expression": "教会",
+   "note": "church",
+   "reading": "きょうかい"
+  },
+  {
+   "expression": "競争",
+   "note": "competition",
+   "reading": "きょうそう"
+  },
+  {
+   "expression": "興味",
+   "note": "an interest",
+   "reading": "きょうみ"
+  },
+  {
+   "expression": "近所",
+   "note": "neighbourhood",
+   "reading": "きんじょ"
+  },
+  {
+   "expression": "具合",
+   "note": "condition；health",
+   "reading": "ぐあい"
+  },
+  {
+   "expression": "空気",
+   "note": "air；atmosphere",
+   "reading": "くうき"
+  },
+  {
+   "expression": "空港",
+   "note": "airport",
+   "reading": "くうこう"
+  },
+  {
+   "expression": "草",
+   "note": "grass",
+   "reading": "くさ"
+  },
+  {
+   "expression": "くださる",
+   "note": "(respectful) to give",
+   "reading": "くださる"
+  },
+  {
+   "expression": "首",
+   "note": "neck",
+   "reading": "くび"
+  },
+  {
+   "expression": "雲",
+   "note": "cloud",
+   "reading": "くも"
+  },
+  {
+   "expression": "比べる",
+   "note": "to compare",
+   "reading": "くらべる"
+  },
+  {
+   "expression": "くれる",
+   "note": "to give",
+   "reading": "くれる"
+  },
+  {
+   "expression": "暮れる",
+   "note": "to get dark；to come to an end",
+   "reading": "くれる"
+  },
+  {
+   "expression": "毛",
+   "note": "hair or fur",
+   "reading": "け"
+  },
+  {
+   "expression": "計画",
+   "note": "to plan",
+   "reading": "けいかく"
+  },
+  {
+   "expression": "経験",
+   "note": "to experience",
+   "reading": "けいけん"
+  },
+  {
+   "expression": "経済",
+   "note": "finance；economy",
+   "reading": "けいざい"
+  },
+  {
+   "expression": "警察",
+   "note": "police",
+   "reading": "けいさつ"
+  },
+  {
+   "expression": "ケーキ",
+   "note": "cake",
+   "reading": "ケーキ"
+  },
+  {
+   "expression": "けがする",
+   "note": "to injure",
+   "reading": "けがする"
+  },
+  {
+   "expression": "景色",
+   "note": "scene；landscape",
+   "reading": "けしき"
+  },
+  {
+   "expression": "消しゴム",
+   "note": "eraser",
+   "reading": "けしゴム"
+  },
+  {
+   "expression": "下宿",
+   "note": "lodging",
+   "reading": "げしゅく"
+  },
+  {
+   "expression": "決して",
+   "note": "never",
+   "reading": "けっして"
+  },
+  {
+   "expression": "けれど",
+   "note": "however",
+   "reading": "けれど"
+  },
+  {
+   "expression": "原因",
+   "note": "cause；source",
+   "reading": "げんいん"
+  },
+  {
+   "expression": "けんかする",
+   "note": "to quarrel",
+   "reading": "けんかする"
+  },
+  {
+   "expression": "研究",
+   "note": "research",
+   "reading": "けんきゅう"
+  },
+  {
+   "expression": "研究室",
+   "note": "study room；laboratory",
+   "reading": "けんきゅうしつ"
+  },
+  {
+   "expression": "見物",
+   "note": "sightseeing",
+   "reading": "けんぶつ"
+  },
+  {
+   "expression": "子",
+   "note": "child",
+   "reading": "こ"
+  },
+  {
+   "expression": "こう",
+   "note": "this way",
+   "reading": "こう"
+  },
+  {
+   "expression": "郊外",
+   "note": "outskirts",
+   "reading": "こうがい"
+  },
+  {
+   "expression": "講義",
+   "note": "lecture",
+   "reading": "こうぎ"
+  },
+  {
+   "expression": "工業",
+   "note": "the manufacturing industry",
+   "reading": "こうぎょう"
+  },
+  {
+   "expression": "高校",
+   "note": "high school",
+   "reading": "こうこう"
+  },
+  {
+   "expression": "高校生",
+   "note": "high school student",
+   "reading": "こうこうせい"
+  },
+  {
+   "expression": "工場",
+   "note": "factory",
+   "reading": "こうじょう"
+  },
+  {
+   "expression": "校長",
+   "note": "headmaster",
+   "reading": "こうちょう"
+  },
+  {
+   "expression": "交通",
+   "note": "traffic；transportation",
+   "reading": "こうつう"
+  },
+  {
+   "expression": "講堂",
+   "note": "auditorium",
+   "reading": "こうどう"
+  },
+  {
+   "expression": "高等学校",
+   "note": "high school",
+   "reading": "こうとうがっこう"
+  },
+  {
+   "expression": "公務員",
+   "note": "government worker",
+   "reading": "こうむいん"
+  },
+  {
+   "expression": "国際",
+   "note": "international",
+   "reading": "こくさい"
+  },
+  {
+   "expression": "心",
+   "note": "core；heart",
+   "reading": "こころ"
+  },
+  {
+   "expression": "御主人",
+   "note": "(honorable) your husband",
+   "reading": "ごしゅじん"
+  },
+  {
+   "expression": "故障",
+   "note": "to break-down",
+   "reading": "こしょう"
+  },
+  {
+   "expression": "ご存じ",
+   "note": "knowing；acquaintance",
+   "reading": "ごぞんじ"
+  },
+  {
+   "expression": "答",
+   "note": "response",
+   "reading": "こたえ"
+  },
+  {
+   "expression": "ごちそう",
+   "note": "a feast",
+   "reading": "ごちそう"
+  },
+  {
+   "expression": "こと",
+   "note": "thing；matter",
+   "reading": "こと"
+  },
+  {
+   "expression": "小鳥",
+   "note": "small bird",
+   "reading": "ことり"
+  },
+  {
+   "expression": "このあいだ",
+   "note": "the other day；recently",
+   "reading": "このあいだ"
+  },
+  {
+   "expression": "このごろ",
+   "note": "these days；nowadays",
+   "reading": "このごろ"
+  },
+  {
+   "expression": "細かい",
+   "note": "small；fine",
+   "reading": "こまかい"
+  },
+  {
+   "expression": "ごみ",
+   "note": "rubbish",
+   "reading": "ごみ"
+  },
+  {
+   "expression": "込む",
+   "note": "to be crowded",
+   "reading": "こむ"
+  },
+  {
+   "expression": "米",
+   "note": "uncooked rice",
+   "reading": "こめ"
+  },
+  {
+   "expression": "ごらんになる",
+   "note": "(respectful) to see",
+   "reading": "ごらんになる"
+  },
+  {
+   "expression": "これから",
+   "note": "after this",
+   "reading": "これから"
+  },
+  {
+   "expression": "怖い",
+   "note": "frightening",
+   "reading": "こわい"
+  },
+  {
+   "expression": "壊す",
+   "note": "to break",
+   "reading": "こわす"
+  },
+  {
+   "expression": "壊れる",
+   "note": "to be broken",
+   "reading": "こわれる"
+  },
+  {
+   "expression": "コンサート",
+   "note": "concert",
+   "reading": "コンサート"
+  },
+  {
+   "expression": "今度",
+   "note": "now；next time",
+   "reading": "こんど"
+  },
+  {
+   "expression": "コンピュータ",
+   "note": "computer",
+   "reading": "コンピュータ"
+  },
+  {
+   "expression": "今夜",
+   "note": "tonight",
+   "reading": "こんや"
+  },
+  {
+   "expression": "最近",
+   "note": "latest；nowadays",
+   "reading": "さいきん"
+  },
+  {
+   "expression": "最後",
+   "note": "last；end",
+   "reading": "さいご"
+  },
+  {
+   "expression": "最初",
+   "note": "beginning；first",
+   "reading": "さいしょ"
+  },
+  {
+   "expression": "坂",
+   "note": "slope；hill",
+   "reading": "さか"
+  },
+  {
+   "expression": "探す",
+   "note": "to look for",
+   "reading": "さがす"
+  },
+  {
+   "expression": "下がる",
+   "note": "to get down；to descend",
+   "reading": "さがる"
+  },
+  {
+   "expression": "盛ん",
+   "note": "popularity；prosperous",
+   "reading": "さかん"
+  },
+  {
+   "expression": "下げる",
+   "note": "to hang；to lower；to move back",
+   "reading": "さげる"
+  },
+  {
+   "expression": "差し上げる",
+   "note": "(polite) to give",
+   "reading": "さしあげる"
+  },
+  {
+   "expression": "さっき",
+   "note": "some time ago",
+   "reading": "さっき"
+  },
+  {
+   "expression": "寂しい",
+   "note": "lonely",
+   "reading": "さびしい"
+  },
+  {
+   "expression": "再来月",
+   "note": "the month after next",
+   "reading": "さらいげつ"
+  },
+  {
+   "expression": "再来週",
+   "note": "the week after next",
+   "reading": "さらいしゅう"
+  },
+  {
+   "expression": "サラダ",
+   "note": "salad",
+   "reading": "サラダ"
+  },
+  {
+   "expression": "騒ぐ",
+   "note": "to make noise；to be excited",
+   "reading": "さわぐ"
+  },
+  {
+   "expression": "触る",
+   "note": "to touch",
+   "reading": "さわる"
+  },
+  {
+   "expression": "産業",
+   "note": "industry",
+   "reading": "さんぎょう"
+  },
+  {
+   "expression": "サンダル",
+   "note": "sandal",
+   "reading": "サンダル"
+  },
+  {
+   "expression": "サンドイッチ",
+   "note": "sandwich",
+   "reading": "サンドイッチ"
+  },
+  {
+   "expression": "残念",
+   "note": "disappointment",
+   "reading": "ざんねん"
+  },
+  {
+   "expression": "市",
+   "note": "city",
+   "reading": "し"
+  },
+  {
+   "expression": "字",
+   "note": "character",
+   "reading": "じ"
+  },
+  {
+   "expression": "試合",
+   "note": "match；game",
+   "reading": "しあい"
+  },
+  {
+   "expression": "仕方",
+   "note": "method",
+   "reading": "しかた"
+  },
+  {
+   "expression": "しかる",
+   "note": "a particular",
+   "reading": "しかる"
+  },
+  {
+   "expression": "試験",
+   "note": "examination",
+   "reading": "しけん"
+  },
+  {
+   "expression": "事故",
+   "note": "accident",
+   "reading": "じこ"
+  },
+  {
+   "expression": "地震",
+   "note": "earthquake",
+   "reading": "じしん"
+  },
+  {
+   "expression": "時代",
+   "note": "era",
+   "reading": "じだい"
+  },
+  {
+   "expression": "下着",
+   "note": "underwear",
+   "reading": "したぎ"
+  },
+  {
+   "expression": "支度",
+   "note": "to prepare",
+   "reading": "したく"
+  },
+  {
+   "expression": "しっかり",
+   "note": "firmly；steadily",
+   "reading": "しっかり"
+  },
+  {
+   "expression": "失敗",
+   "note": "failure；mistake",
+   "reading": "しっぱい"
+  },
+  {
+   "expression": "辞典",
+   "note": "dictionary",
+   "reading": "じてん"
+  },
+  {
+   "expression": "品物",
+   "note": "goods",
+   "reading": "しなもの"
+  },
+  {
+   "expression": "しばらく",
+   "note": "little while",
+   "reading": "しばらく"
+  },
+  {
+   "expression": "島",
+   "note": "island",
+   "reading": "しま"
+  },
+  {
+   "expression": "市民",
+   "note": "citizen",
+   "reading": "しみん"
+  },
+  {
+   "expression": "事務所",
+   "note": "office",
+   "reading": "じむしょ"
+  },
+  {
+   "expression": "社会",
+   "note": "society；public",
+   "reading": "しゃかい"
+  },
+  {
+   "expression": "社長",
+   "note": "company president",
+   "reading": "しゃちょう"
+  },
+  {
+   "expression": "じゃま",
+   "note": "hindrance；intrusion",
+   "reading": "じゃま"
+  },
+  {
+   "expression": "ジャム",
+   "note": "jam",
+   "reading": "ジャム"
+  },
+  {
+   "expression": "自由",
+   "note": "freedom",
+   "reading": "じゆう"
+  },
+  {
+   "expression": "習慣",
+   "note": "custom；manners",
+   "reading": "しゅうかん"
+  },
+  {
+   "expression": "住所",
+   "note": "an address；a residence",
+   "reading": "じゅうしょ"
+  },
+  {
+   "expression": "柔道",
+   "note": "judo",
+   "reading": "じゅうどう"
+  },
+  {
+   "expression": "十分",
+   "note": "enough",
+   "reading": "じゅうぶん"
+  },
+  {
+   "expression": "出席",
+   "note": "to attend",
+   "reading": "しゅっせき"
+  },
+  {
+   "expression": "出発",
+   "note": "to depart",
+   "reading": "しゅっぱつ"
+  },
+  {
+   "expression": "趣味",
+   "note": "hobby",
+   "reading": "しゅみ"
+  },
+  {
+   "expression": "準備",
+   "note": "to prepare",
+   "reading": "じゅんび"
+  },
+  {
+   "expression": "紹介",
+   "note": "introduction",
+   "reading": "しょうかい"
+  },
+  {
+   "expression": "小学校",
+   "note": "elementary school",
+   "reading": "しょうがっこう"
+  },
+  {
+   "expression": "小説",
+   "note": "novel",
+   "reading": "しょうせつ"
+  },
+  {
+   "expression": "招待",
+   "note": "to invite",
+   "reading": "しょうたい"
+  },
+  {
+   "expression": "承知",
+   "note": "to consent",
+   "reading": "しょうち"
+  },
+  {
+   "expression": "将来",
+   "note": "future；prospects",
+   "reading": "しょうらい"
+  },
+  {
+   "expression": "食事",
+   "note": "to have a meal",
+   "reading": "しょくじ"
+  },
+  {
+   "expression": "食料品",
+   "note": "groceries",
+   "reading": "しょくりょうひん"
+  },
+  {
+   "expression": "女性",
+   "note": "woman",
+   "reading": "じょせい"
+  },
+  {
+   "expression": "知らせる",
+   "note": "to notify",
+   "reading": "しらせる"
+  },
+  {
+   "expression": "調べる",
+   "note": "to investigate",
+   "reading": "しらべる"
+  },
+  {
+   "expression": "人口",
+   "note": "population",
+   "reading": "じんこう"
+  },
+  {
+   "expression": "神社",
+   "note": "Shinto shrine",
+   "reading": "じんじゃ"
+  },
+  {
+   "expression": "親切",
+   "note": "kindness",
+   "reading": "しんせつ"
+  },
+  {
+   "expression": "心配",
+   "note": "to worry",
+   "reading": "しんぱい"
+  },
+  {
+   "expression": "新聞社",
+   "note": "newspaper company",
+   "reading": "しんぶんしゃ"
+  },
+  {
+   "expression": "水泳",
+   "note": "swimming",
+   "reading": "すいえい"
+  },
+  {
+   "expression": "水道",
+   "note": "water supply",
+   "reading": "すいどう"
+  },
+  {
+   "expression": "ずいぶん",
+   "note": "extremely",
+   "reading": "ずいぶん"
+  },
+  {
+   "expression": "数学",
+   "note": "mathematics；arithmetic",
+   "reading": "すうがく"
+  },
+  {
+   "expression": "スーツ",
+   "note": "suit",
+   "reading": "スーツ"
+  },
+  {
+   "expression": "スーツケース",
+   "note": "suitcase",
+   "reading": "スーツケース"
+  },
+  {
+   "expression": "過ぎる",
+   "note": "to exceed",
+   "reading": "すぎる"
+  },
+  {
+   "expression": "すく",
+   "note": "to become empty",
+   "reading": "すく"
+  },
+  {
+   "expression": "スクリーン",
+   "note": "screen",
+   "reading": "スクリーン"
+  },
+  {
+   "expression": "凄い",
+   "note": "terrific",
+   "reading": "すごい"
+  },
+  {
+   "expression": "進む",
+   "note": "to make progress",
+   "reading": "すすむ"
+  },
+  {
+   "expression": "すっかり",
+   "note": "completely",
+   "reading": "すっかり"
+  },
+  {
+   "expression": "すっと",
+   "note": "straight；all of a sudden",
+   "reading": "すっと"
+  },
+  {
+   "expression": "ステーキ",
+   "note": "steak",
+   "reading": "ステーキ"
+  },
+  {
+   "expression": "捨てる",
+   "note": "to throw away",
+   "reading": "すてる"
+  },
+  {
+   "expression": "ステレオ",
+   "note": "stereo",
+   "reading": "ステレオ"
+  },
+  {
+   "expression": "砂",
+   "note": "sand",
+   "reading": "すな"
+  },
+  {
+   "expression": "すばらしい",
+   "note": "wonderful",
+   "reading": "すばらしい"
+  },
+  {
+   "expression": "滑る",
+   "note": "to slide；to slip",
+   "reading": "すべる"
+  },
+  {
+   "expression": "隅",
+   "note": "corner；nook",
+   "reading": "すみ"
+  },
+  {
+   "expression": "済む",
+   "note": "to finish",
+   "reading": "すむ"
+  },
+  {
+   "expression": "すり",
+   "note": "pickpocket",
+   "reading": "すり"
+  },
+  {
+   "expression": "すると",
+   "note": "then",
+   "reading": "すると"
+  },
+  {
+   "expression": "生活",
+   "note": "to live",
+   "reading": "せいかつ"
+  },
+  {
+   "expression": "生産",
+   "note": "to produce",
+   "reading": "せいさん"
+  },
+  {
+   "expression": "政治",
+   "note": "politics；government",
+   "reading": "せいじ"
+  },
+  {
+   "expression": "西洋",
+   "note": "western countries",
+   "reading": "せいよう"
+  },
+  {
+   "expression": "世界",
+   "note": "the world",
+   "reading": "せかい"
+  },
+  {
+   "expression": "席",
+   "note": "seat",
+   "reading": "せき"
+  },
+  {
+   "expression": "説明",
+   "note": "explanation",
+   "reading": "せつめい"
+  },
+  {
+   "expression": "背中",
+   "note": "back of the body",
+   "reading": "せなか"
+  },
+  {
+   "expression": "ぜひ",
+   "note": "without fail",
+   "reading": "ぜひ"
+  },
+  {
+   "expression": "世話",
+   "note": "to look after",
+   "reading": "せわ"
+  },
+  {
+   "expression": "線",
+   "note": "line",
+   "reading": "せん"
+  },
+  {
+   "expression": "ぜんぜん",
+   "note": "not entirely (used in a negative sentence)",
+   "reading": "ぜんぜん"
+  },
+  {
+   "expression": "戦争",
+   "note": "war",
+   "reading": "せんそう"
+  },
+  {
+   "expression": "先輩",
+   "note": "senior",
+   "reading": "せんぱい"
+  },
+  {
+   "expression": "そう",
+   "note": "really",
+   "reading": "そう"
+  },
+  {
+   "expression": "相談",
+   "note": "to discuss",
+   "reading": "そうだん"
+  },
+  {
+   "expression": "育てる",
+   "note": "to rear；to bring up",
+   "reading": "そだてる"
+  },
+  {
+   "expression": "卒業",
+   "note": "graduation",
+   "reading": "そつぎょう"
+  },
+  {
+   "expression": "祖父",
+   "note": "grandfather",
+   "reading": "そふ"
+  },
+  {
+   "expression": "ソフト",
+   "note": "soft",
+   "reading": "ソフト"
+  },
+  {
+   "expression": "祖母",
+   "note": "grandmother",
+   "reading": "そぼ"
+  },
+  {
+   "expression": "それで",
+   "note": "because of that",
+   "reading": "それで"
+  },
+  {
+   "expression": "それに",
+   "note": "moreover",
+   "reading": "それに"
+  },
+  {
+   "expression": "それほど",
+   "note": "to that extent",
+   "reading": "それほど"
+  },
+  {
+   "expression": "そろそろ",
+   "note": "gradually；soon",
+   "reading": "そろそろ"
+  },
+  {
+   "expression": "そんな",
+   "note": "that sort of",
+   "reading": "そんな"
+  },
+  {
+   "expression": "そんなに",
+   "note": "so much；like that",
+   "reading": "そんなに"
+  },
+  {
+   "expression": "退院",
+   "note": "to leave hospital",
+   "reading": "たいいん"
+  },
+  {
+   "expression": "大学生",
+   "note": "university student",
+   "reading": "だいがくせい"
+  },
+  {
+   "expression": "大事",
+   "note": "important；valuable；serious matter",
+   "reading": "だいじ"
+  },
+  {
+   "expression": "大体",
+   "note": "generally",
+   "reading": "だいたい"
+  },
+  {
+   "expression": "たいてい",
+   "note": "usually",
+   "reading": "たいてい"
+  },
+  {
+   "expression": "タイプ",
+   "note": "type；style",
+   "reading": "タイプ"
+  },
+  {
+   "expression": "大分",
+   "note": "greatly",
+   "reading": "だいぶ"
+  },
+  {
+   "expression": "台風",
+   "note": "typhoon",
+   "reading": "たいふう"
+  },
+  {
+   "expression": "倒れる",
+   "note": "to break down",
+   "reading": "たおれる"
+  },
+  {
+   "expression": "だから",
+   "note": "so；therefore",
+   "reading": "だから"
+  },
+  {
+   "expression": "確か",
+   "note": "definite",
+   "reading": "たしか"
+  },
+  {
+   "expression": "足す",
+   "note": "to add a number",
+   "reading": "たす"
+  },
+  {
+   "expression": "尋ねる",
+   "note": "to ask",
+   "reading": "たずねる"
+  },
+  {
+   "expression": "訪ねる",
+   "note": "to visit",
+   "reading": "たずねる"
+  },
+  {
+   "expression": "正しい",
+   "note": "correct",
+   "reading": "ただしい"
+  },
+  {
+   "expression": "畳",
+   "note": "Japanese straw mat",
+   "reading": "たたみ"
+  },
+  {
+   "expression": "建てる",
+   "note": "to build",
+   "reading": "たてる"
+  },
+  {
+   "expression": "立てる",
+   "note": "to stand something up",
+   "reading": "たてる"
+  },
+  {
+   "expression": "例えば",
+   "note": "for example",
+   "reading": "たとえば"
+  },
+  {
+   "expression": "棚",
+   "note": "shelves",
+   "reading": "たな"
+  },
+  {
+   "expression": "楽しみ",
+   "note": "joy",
+   "reading": "たのしみ"
+  },
+  {
+   "expression": "楽しむ",
+   "note": "to enjoy oneself",
+   "reading": "たのしむ"
+  },
+  {
+   "expression": "たまに",
+   "note": "occasionally",
+   "reading": "たまに"
+  },
+  {
+   "expression": "為",
+   "note": "in order to",
+   "reading": "ため"
+  },
+  {
+   "expression": "だめ",
+   "note": "no good",
+   "reading": "だめ"
+  },
+  {
+   "expression": "足りる",
+   "note": "to be enough",
+   "reading": "たりる"
+  },
+  {
+   "expression": "男性",
+   "note": "male",
+   "reading": "だんせい"
+  },
+  {
+   "expression": "暖房",
+   "note": "heating",
+   "reading": "だんぼう"
+  },
+  {
+   "expression": "血",
+   "note": "blood",
+   "reading": "ち"
+  },
+  {
+   "expression": "チェックする",
+   "note": "to check",
+   "reading": "チェックする"
+  },
+  {
+   "expression": "力",
+   "note": "strength；power",
+   "reading": "ちから"
+  },
+  {
+   "expression": "ちっとも",
+   "note": "not at all (used with a negative verb)",
+   "reading": "ちっとも"
+  },
+  {
+   "expression": "ちゃん",
+   "note": "suffix for familiar female person",
+   "reading": "ちゃん"
+  },
+  {
+   "expression": "注意",
+   "note": "caution",
+   "reading": "ちゅうい"
+  },
+  {
+   "expression": "中学校",
+   "note": "junior high school；middle school",
+   "reading": "ちゅうがっこう"
+  },
+  {
+   "expression": "注射",
+   "note": "injection",
+   "reading": "ちゅうしゃ"
+  },
+  {
+   "expression": "駐車場",
+   "note": "parking lot",
+   "reading": "ちゅうしゃじょう"
+  },
+  {
+   "expression": "地理",
+   "note": "geography",
+   "reading": "ちり"
+  },
+  {
+   "expression": "捕まえる",
+   "note": "to seize",
+   "reading": "つかまえる"
+  },
+  {
+   "expression": "つき",
+   "note": "moon",
+   "reading": "つき"
+  },
+  {
+   "expression": "付く",
+   "note": "to be attached",
+   "reading": "つく"
+  },
+  {
+   "expression": "漬ける",
+   "note": "to soak；to pickle",
+   "reading": "つける"
+  },
+  {
+   "expression": "都合",
+   "note": "circumstances；convenience",
+   "reading": "つごう"
+  },
+  {
+   "expression": "伝える",
+   "note": "to report",
+   "reading": "つたえる"
+  },
+  {
+   "expression": "続く",
+   "note": "to be continued",
+   "reading": "つづく"
+  },
+  {
+   "expression": "続ける",
+   "note": "to continue",
+   "reading": "つづける"
+  },
+  {
+   "expression": "包む",
+   "note": "to wrap",
+   "reading": "つつむ"
+  },
+  {
+   "expression": "妻",
+   "note": "(humble) wife",
+   "reading": "つま"
+  },
+  {
+   "expression": "つもり",
+   "note": "intention",
+   "reading": "つもり"
+  },
+  {
+   "expression": "釣る",
+   "note": "to fish",
+   "reading": "つる"
+  },
+  {
+   "expression": "連れる",
+   "note": "to lead",
+   "reading": "つれる"
+  },
+  {
+   "expression": "丁寧",
+   "note": "polite",
+   "reading": "ていねい"
+  },
+  {
+   "expression": "テキスト",
+   "note": "text；text book",
+   "reading": "テキスト"
+  },
+  {
+   "expression": "適当",
+   "note": "suitability",
+   "reading": "てきとう"
+  },
+  {
+   "expression": "できるだけ",
+   "note": "as much as possible",
+   "reading": "できるだけ"
+  },
+  {
+   "expression": "手伝う",
+   "note": "to assist",
+   "reading": "てつだう"
+  },
+  {
+   "expression": "テニス",
+   "note": "tennis",
+   "reading": "テニス"
+  },
+  {
+   "expression": "手袋",
+   "note": "glove",
+   "reading": "てぶくろ"
+  },
+  {
+   "expression": "寺",
+   "note": "temple",
+   "reading": "てら"
+  },
+  {
+   "expression": "点",
+   "note": "point；dot",
+   "reading": "てん"
+  },
+  {
+   "expression": "店員",
+   "note": "shop assistant",
+   "reading": "てんいん"
+  },
+  {
+   "expression": "天気予報",
+   "note": "weather forecast",
+   "reading": "てんきよほう"
+  },
+  {
+   "expression": "電灯",
+   "note": "electric light",
+   "reading": "でんとう"
+  },
+  {
+   "expression": "電報",
+   "note": "telegram",
+   "reading": "でんぽう"
+  },
+  {
+   "expression": "展覧会",
+   "note": "exhibition",
+   "reading": "てんらんかい"
+  },
+  {
+   "expression": "都",
+   "note": "metropolitan",
+   "reading": "と"
+  },
+  {
+   "expression": "道具",
+   "note": "tool；means",
+   "reading": "どうぐ"
+  },
+  {
+   "expression": "とうとう",
+   "note": "finally；after all",
+   "reading": "とうとう"
+  },
+  {
+   "expression": "動物園",
+   "note": "zoo",
+   "reading": "どうぶつえん"
+  },
+  {
+   "expression": "遠く",
+   "note": "distant",
+   "reading": "とおく"
+  },
+  {
+   "expression": "通る",
+   "note": "to go through",
+   "reading": "とおる"
+  },
+  {
+   "expression": "特に",
+   "note": "particularly；especially",
+   "reading": "とくに"
+  },
+  {
+   "expression": "特別",
+   "note": "special",
+   "reading": "とくべつ"
+  },
+  {
+   "expression": "とこや",
+   "note": "barber",
+   "reading": "とこや"
+  },
+  {
+   "expression": "途中",
+   "note": "on the way",
+   "reading": "とちゅう"
+  },
+  {
+   "expression": "特急",
+   "note": "limited express train (faster than an express train)",
+   "reading": "とっきゅう"
+  },
+  {
+   "expression": "届ける",
+   "note": "to reach",
+   "reading": "とどける"
+  },
+  {
+   "expression": "泊まる",
+   "note": "to lodge at",
+   "reading": "とまる"
+  },
+  {
+   "expression": "止める",
+   "note": "to stop something",
+   "reading": "とめる"
+  },
+  {
+   "expression": "取り替える",
+   "note": "to exchange",
+   "reading": "とりかえる"
+  },
+  {
+   "expression": "泥棒",
+   "note": "thief",
+   "reading": "どろぼう"
+  },
+  {
+   "expression": "どんどん",
+   "note": "more and more",
+   "reading": "どんどん"
+  },
+  {
+   "expression": "直す",
+   "note": "to fix；to repair",
+   "reading": "なおす"
+  },
+  {
+   "expression": "治る",
+   "note": "to be cured；to heal",
+   "reading": "なおる"
+  },
+  {
+   "expression": "直る",
+   "note": "to be fixed；to be repaired",
+   "reading": "なおる"
+  },
+  {
+   "expression": "中々",
+   "note": "considerably",
+   "reading": "なかなか"
+  },
+  {
+   "expression": "泣く",
+   "note": "to weep",
+   "reading": "なく"
+  },
+  {
+   "expression": "亡くなる",
+   "note": "to die",
+   "reading": "なくなる"
+  },
+  {
+   "expression": "無くなる",
+   "note": "to disappear；to get lost",
+   "reading": "なくなる"
+  },
+  {
+   "expression": "投げる",
+   "note": "to throw or cast away",
+   "reading": "なげる"
+  },
+  {
+   "expression": "なさる",
+   "note": "(respectful) to do",
+   "reading": "なさる"
+  },
+  {
+   "expression": "鳴る",
+   "note": "to sound",
+   "reading": "なる"
+  },
+  {
+   "expression": "なるべく",
+   "note": "as much as possible",
+   "reading": "なるべく"
+  },
+  {
+   "expression": "なるほど",
+   "note": "now I understand",
+   "reading": "なるほど"
+  },
+  {
+   "expression": "慣れる",
+   "note": "to grow accustomed to",
+   "reading": "なれる"
+  },
+  {
+   "expression": "におい",
+   "note": "a smell",
+   "reading": "におい"
+  },
+  {
+   "expression": "苦い",
+   "note": "bitter",
+   "reading": "にがい"
+  },
+  {
+   "expression": "二階建て",
+   "note": "two storied",
+   "reading": "にかいだて"
+  },
+  {
+   "expression": "逃げる",
+   "note": "to escape",
+   "reading": "にげる"
+  },
+  {
+   "expression": "日記",
+   "note": "journal",
+   "reading": "にっき"
+  },
+  {
+   "expression": "入院",
+   "note": "to hospitalise",
+   "reading": "にゅういん"
+  },
+  {
+   "expression": "入学",
+   "note": "to enter school or university",
+   "reading": "にゅうがく"
+  },
+  {
+   "expression": "似る",
+   "note": "to be similar",
+   "reading": "にる"
+  },
+  {
+   "expression": "人形",
+   "note": "doll；figure",
+   "reading": "にんぎょう"
+  },
+  {
+   "expression": "盗む",
+   "note": "to steal",
+   "reading": "ぬすむ"
+  },
+  {
+   "expression": "塗る",
+   "note": "to paint；to plaster",
+   "reading": "ぬる"
+  },
+  {
+   "expression": "ぬれる",
+   "note": "to get wet",
+   "reading": "ぬれる"
+  },
+  {
+   "expression": "ねだん",
+   "note": "price",
+   "reading": "ねだん"
+  },
+  {
+   "expression": "熱",
+   "note": "fever",
+   "reading": "ねつ"
+  },
+  {
+   "expression": "ねっしん",
+   "note": "enthusiasm",
+   "reading": "ねっしん"
+  },
+  {
+   "expression": "寝坊",
+   "note": "sleeping in late",
+   "reading": "ねぼう"
+  },
+  {
+   "expression": "眠い",
+   "note": "sleepy",
+   "reading": "ねむい"
+  },
+  {
+   "expression": "眠る",
+   "note": "to sleep",
+   "reading": "ねむる"
+  },
+  {
+   "expression": "残る",
+   "note": "to remain",
+   "reading": "のこる"
+  },
+  {
+   "expression": "のど",
+   "note": "throat",
+   "reading": "のど"
+  },
+  {
+   "expression": "乗り換える",
+   "note": "to change between buses or trains",
+   "reading": "のりかえる"
+  },
+  {
+   "expression": "乗り物",
+   "note": "vehicle",
+   "reading": "のりもの"
+  },
+  {
+   "expression": "葉",
+   "note": "leaf",
+   "reading": "は"
+  },
+  {
+   "expression": "場合",
+   "note": "situation",
+   "reading": "ばあい"
+  },
+  {
+   "expression": "パート",
+   "note": "part time",
+   "reading": "パート"
+  },
+  {
+   "expression": "倍",
+   "note": "double",
+   "reading": "ばい"
+  },
+  {
+   "expression": "拝見",
+   "note": "(humble) to look at",
+   "reading": "はいけん"
+  },
+  {
+   "expression": "歯医者",
+   "note": "dentist",
+   "reading": "はいしゃ"
+  },
+  {
+   "expression": "運ぶ",
+   "note": "to transport",
+   "reading": "はこぶ"
+  },
+  {
+   "expression": "始める",
+   "note": "to begin",
+   "reading": "はじめる"
+  },
+  {
+   "expression": "場所",
+   "note": "location",
+   "reading": "ばしょ"
+  },
+  {
+   "expression": "はず",
+   "note": "it should be so",
+   "reading": "はず"
+  },
+  {
+   "expression": "恥ずかしい",
+   "note": "embarrassed",
+   "reading": "はずかしい"
+  },
+  {
+   "expression": "パソコン",
+   "note": "personal computer",
+   "reading": "パソコン"
+  },
+  {
+   "expression": "発音",
+   "note": "pronunciation",
+   "reading": "はつおん"
+  },
+  {
+   "expression": "はっきり",
+   "note": "clearly",
+   "reading": "はっきり"
+  },
+  {
+   "expression": "花見",
+   "note": "cherry-blossom viewing",
+   "reading": "はなみ"
+  },
+  {
+   "expression": "林",
+   "note": "woods；forester",
+   "reading": "はやし"
+  },
+  {
+   "expression": "払う",
+   "note": "to pay",
+   "reading": "はらう"
+  },
+  {
+   "expression": "番組",
+   "note": "television or radio program",
+   "reading": "ばんぐみ"
+  },
+  {
+   "expression": "反対",
+   "note": "opposition",
+   "reading": "はんたい"
+  },
+  {
+   "expression": "ハンドバッグ",
+   "note": "handbag",
+   "reading": "ハンドバッグ"
+  },
+  {
+   "expression": "火",
+   "note": "fire",
+   "reading": "ひ"
+  },
+  {
+   "expression": "日",
+   "note": "day；sun",
+   "reading": "ひ"
+  },
+  {
+   "expression": "ピアノ",
+   "note": "piano",
+   "reading": "ピアノ"
+  },
+  {
+   "expression": "冷える",
+   "note": "to grow cold",
+   "reading": "ひえる"
+  },
+  {
+   "expression": "光",
+   "note": "light",
+   "reading": "ひかり"
+  },
+  {
+   "expression": "光る",
+   "note": "to shine；to glitter",
+   "reading": "ひかる"
+  },
+  {
+   "expression": "引き出し",
+   "note": "drawer；drawing out",
+   "reading": "ひきだし"
+  },
+  {
+   "expression": "引き出す",
+   "note": "to withdraw",
+   "reading": "ひきだす"
+  },
+  {
+   "expression": "ひげ",
+   "note": "beard",
+   "reading": "ひげ"
+  },
+  {
+   "expression": "飛行場",
+   "note": "airport",
+   "reading": "ひこうじょう"
+  },
+  {
+   "expression": "久しぶり",
+   "note": "after a long time",
+   "reading": "ひさしぶり"
+  },
+  {
+   "expression": "美術館",
+   "note": "art gallery",
+   "reading": "びじゅつかん"
+  },
+  {
+   "expression": "非常に",
+   "note": "extremely",
+   "reading": "ひじょうに"
+  },
+  {
+   "expression": "びっくりする",
+   "note": "to be surprised",
+   "reading": "びっくりする"
+  },
+  {
+   "expression": "引っ越す",
+   "note": "to move house",
+   "reading": "ひっこす"
+  },
+  {
+   "expression": "必要",
+   "note": "necessary",
+   "reading": "ひつよう"
+  },
+  {
+   "expression": "ひどい",
+   "note": "awful",
+   "reading": "ひどい"
+  },
+  {
+   "expression": "開く",
+   "note": "to open an event",
+   "reading": "ひらく"
+  },
+  {
+   "expression": "ビル",
+   "note": "building or bill",
+   "reading": "ビル"
+  },
+  {
+   "expression": "昼間",
+   "note": "daytime；during the day",
+   "reading": "ひるま"
+  },
+  {
+   "expression": "昼休み",
+   "note": "noon break",
+   "reading": "ひるやすみ"
+  },
+  {
+   "expression": "拾う",
+   "note": "to pick up；to gather",
+   "reading": "ひろう"
+  },
+  {
+   "expression": "ファックス",
+   "note": "fax",
+   "reading": "ファックス"
+  },
+  {
+   "expression": "増える",
+   "note": "to increase",
+   "reading": "ふえる"
+  },
+  {
+   "expression": "深い",
+   "note": "deep",
+   "reading": "ふかい"
+  },
+  {
+   "expression": "複雑",
+   "note": "complexity；complication",
+   "reading": "ふくざつ"
+  },
+  {
+   "expression": "復習",
+   "note": "revision",
+   "reading": "ふくしゅう"
+  },
+  {
+   "expression": "部長",
+   "note": "head of a section",
+   "reading": "ぶちょう"
+  },
+  {
+   "expression": "普通",
+   "note": "usually；normally；ordinary；local train (stopping at every station)",
+   "reading": "ふつう"
+  },
+  {
+   "expression": "ぶどう",
+   "note": "grapes",
+   "reading": "ぶどう"
+  },
+  {
+   "expression": "太る",
+   "note": "to become fat",
+   "reading": "ふとる"
+  },
+  {
+   "expression": "布団",
+   "note": "Japanese bedding；futon",
+   "reading": "ふとん"
+  },
+  {
+   "expression": "舟",
+   "note": "ship",
+   "reading": "ふね"
+  },
+  {
+   "expression": "不便",
+   "note": "inconvenience",
+   "reading": "ふべん"
+  },
+  {
+   "expression": "踏む",
+   "note": "to step on",
+   "reading": "ふむ"
+  },
+  {
+   "expression": "降り出す",
+   "note": "to start to rain",
+   "reading": "ふりだす"
+  },
+  {
+   "expression": "プレゼント",
+   "note": "present",
+   "reading": "プレゼント"
+  },
+  {
+   "expression": "文化",
+   "note": "culture",
+   "reading": "ぶんか"
+  },
+  {
+   "expression": "文学",
+   "note": "literature",
+   "reading": "ぶんがく"
+  },
+  {
+   "expression": "文法",
+   "note": "grammar",
+   "reading": "ぶんぽう"
+  },
+  {
+   "expression": "別",
+   "note": "different",
+   "reading": "べつ"
+  },
+  {
+   "expression": "ベル",
+   "note": "bell",
+   "reading": "ベル"
+  },
+  {
+   "expression": "変",
+   "note": "strange",
+   "reading": "へん"
+  },
+  {
+   "expression": "返事",
+   "note": "reply",
+   "reading": "へんじ"
+  },
+  {
+   "expression": "貿易",
+   "note": "trade",
+   "reading": "ぼうえき"
+  },
+  {
+   "expression": "放送",
+   "note": "to broadcast",
+   "reading": "ほうそう"
+  },
+  {
+   "expression": "法律",
+   "note": "law",
+   "reading": "ほうりつ"
+  },
+  {
+   "expression": "僕",
+   "note": "I (used by males)",
+   "reading": "ぼく"
+  },
+  {
+   "expression": "星",
+   "note": "star",
+   "reading": "ほし"
+  },
+  {
+   "expression": "ほど",
+   "note": "extent",
+   "reading": "ほど"
+  },
+  {
+   "expression": "ほとんど",
+   "note": "mostly",
+   "reading": "ほとんど"
+  },
+  {
+   "expression": "ほめる",
+   "note": "to praise",
+   "reading": "ほめる"
+  },
+  {
+   "expression": "翻訳",
+   "note": "translation",
+   "reading": "ほんやく"
+  },
+  {
+   "expression": "参る",
+   "note": "(humble) to go；to come",
+   "reading": "まいる"
+  },
+  {
+   "expression": "負ける",
+   "note": "to lose",
+   "reading": "まける"
+  },
+  {
+   "expression": "まじめ",
+   "note": "serious",
+   "reading": "まじめ"
+  },
+  {
+   "expression": "まず",
+   "note": "first of all",
+   "reading": "まず"
+  },
+  {
+   "expression": "または",
+   "note": "or；otherwise",
+   "reading": "または"
+  },
+  {
+   "expression": "間違える",
+   "note": "to make a mistake",
+   "reading": "まちがえる"
+  },
+  {
+   "expression": "間に合う",
+   "note": "to be in time for",
+   "reading": "まにあう"
+  },
+  {
+   "expression": "周り",
+   "note": "surroundings",
+   "reading": "まわり"
+  },
+  {
+   "expression": "回る",
+   "note": "to go around",
+   "reading": "まわる"
+  },
+  {
+   "expression": "漫画",
+   "note": "comic",
+   "reading": "まんが"
+  },
+  {
+   "expression": "真ん中",
+   "note": "middle",
+   "reading": "まんなか"
+  },
+  {
+   "expression": "見える",
+   "note": "to be in sight",
+   "reading": "みえる"
+  },
+  {
+   "expression": "湖",
+   "note": "lake",
+   "reading": "みずうみ"
+  },
+  {
+   "expression": "味噌",
+   "note": "bean paste",
+   "reading": "みそ"
+  },
+  {
+   "expression": "見つかる",
+   "note": "to be discovered",
+   "reading": "みつかる"
+  },
+  {
+   "expression": "見つける",
+   "note": "to discover",
+   "reading": "みつける"
+  },
+  {
+   "expression": "皆",
+   "note": "everybody",
+   "reading": "みな"
+  },
+  {
+   "expression": "港",
+   "note": "harbour",
+   "reading": "みなと"
+  },
+  {
+   "expression": "向かう",
+   "note": "to face",
+   "reading": "むかう"
+  },
+  {
+   "expression": "迎える",
+   "note": "to go out to meet",
+   "reading": "むかえる"
+  },
+  {
+   "expression": "昔",
+   "note": "olden days；former",
+   "reading": "むかし"
+  },
+  {
+   "expression": "虫",
+   "note": "insect",
+   "reading": "むし"
+  },
+  {
+   "expression": "息子",
+   "note": "(humble) son",
+   "reading": "むすこ"
+  },
+  {
+   "expression": "娘",
+   "note": "(humble) daughter",
+   "reading": "むすめ"
+  },
+  {
+   "expression": "無理",
+   "note": "impossible",
+   "reading": "むり"
+  },
+  {
+   "expression": "召し上がる",
+   "note": "(polite) to eat",
+   "reading": "めしあがる"
+  },
+  {
+   "expression": "珍しい",
+   "note": "rare",
+   "reading": "めずらしい"
+  },
+  {
+   "expression": "申し上げる",
+   "note": "(humble) to say；to tell",
+   "reading": "もうしあげる"
+  },
+  {
+   "expression": "申す",
+   "note": "(humble) to be called；to say",
+   "reading": "もうす"
+  },
+  {
+   "expression": "もうすぐ",
+   "note": "soon",
+   "reading": "もうすぐ"
+  },
+  {
+   "expression": "もし",
+   "note": "if",
+   "reading": "もし"
+  },
+  {
+   "expression": "もちろん",
+   "note": "of course",
+   "reading": "もちろん"
+  },
+  {
+   "expression": "もっとも",
+   "note": "extremely",
+   "reading": "もっとも"
+  },
+  {
+   "expression": "戻る",
+   "note": "to turn back",
+   "reading": "もどる"
+  },
+  {
+   "expression": "木綿",
+   "note": "cotton",
+   "reading": "もめん"
+  },
+  {
+   "expression": "もらう",
+   "note": "to receive",
+   "reading": "もらう"
+  },
+  {
+   "expression": "森",
+   "note": "forest",
+   "reading": "もり"
+  },
+  {
+   "expression": "焼く",
+   "note": "to bake；to grill",
+   "reading": "やく"
+  },
+  {
+   "expression": "約束",
+   "note": "promise",
+   "reading": "やくそく"
+  },
+  {
+   "expression": "役に立つ",
+   "note": "to be helpful",
+   "reading": "やくにたつ"
+  },
+  {
+   "expression": "焼ける",
+   "note": "to burn；to be roasted",
+   "reading": "やける"
+  },
+  {
+   "expression": "優しい",
+   "note": "kind",
+   "reading": "やさしい"
+  },
+  {
+   "expression": "痩せる",
+   "note": "to become thin",
+   "reading": "やせる"
+  },
+  {
+   "expression": "やっと",
+   "note": "at last",
+   "reading": "やっと"
+  },
+  {
+   "expression": "やはり",
+   "note": "as I thought；absolutely",
+   "reading": "やはり"
+  },
+  {
+   "expression": "止む",
+   "note": "to stop",
+   "reading": "やむ"
+  },
+  {
+   "expression": "柔らかい",
+   "note": "soft",
+   "reading": "やわらかい"
+  },
+  {
+   "expression": "湯",
+   "note": "hot water",
+   "reading": "ゆ"
+  },
+  {
+   "expression": "輸出",
+   "note": "to export",
+   "reading": "ゆしゅつ"
+  },
+  {
+   "expression": "輸入",
+   "note": "to import",
+   "reading": "ゆにゅう"
+  },
+  {
+   "expression": "指",
+   "note": "finger",
+   "reading": "ゆび"
+  },
+  {
+   "expression": "指輪",
+   "note": "finger ring",
+   "reading": "ゆびわ"
+  },
+  {
+   "expression": "夢",
+   "note": "dream",
+   "reading": "ゆめ"
+  },
+  {
+   "expression": "揺れる",
+   "note": "to shake；to sway",
+   "reading": "ゆれる"
+  },
+  {
+   "expression": "用",
+   "note": "use",
+   "reading": "よう"
+  },
+  {
+   "expression": "用意",
+   "note": "preparation",
+   "reading": "ようい"
+  },
+  {
+   "expression": "用事",
+   "note": "things to do",
+   "reading": "ようじ"
+  },
+  {
+   "expression": "汚れる",
+   "note": "to get dirty",
+   "reading": "よごれる"
+  },
+  {
+   "expression": "予習",
+   "note": "preparation for a lesson",
+   "reading": "よしゅう"
+  },
+  {
+   "expression": "予定",
+   "note": "arrangement",
+   "reading": "よてい"
+  },
+  {
+   "expression": "予約",
+   "note": "reservation",
+   "reading": "よやく"
+  },
+  {
+   "expression": "寄る",
+   "note": "to visit",
+   "reading": "よる"
+  },
+  {
+   "expression": "喜ぶ",
+   "note": "to be delighted",
+   "reading": "よろこぶ"
+  },
+  {
+   "expression": "よろしい",
+   "note": "(respectful) OK；all right",
+   "reading": "よろしい"
+  },
+  {
+   "expression": "理由",
+   "note": "reason",
+   "reading": "りゆう"
+  },
+  {
+   "expression": "利用",
+   "note": "utilization",
+   "reading": "りよう"
+  },
+  {
+   "expression": "両方",
+   "note": "both sides",
+   "reading": "りょうほう"
+  },
+  {
+   "expression": "旅館",
+   "note": "Japanese hotel",
+   "reading": "りょかん"
+  },
+  {
+   "expression": "留守",
+   "note": "absence",
+   "reading": "るす"
+  },
+  {
+   "expression": "冷房",
+   "note": "air conditioning",
+   "reading": "れいぼう"
+  },
+  {
+   "expression": "歴史",
+   "note": "history",
+   "reading": "れきし"
+  },
+  {
+   "expression": "レジ",
+   "note": "register",
+   "reading": "レジ"
+  },
+  {
+   "expression": "レポート",
+   "note": "report",
+   "reading": "レポート"
+  },
+  {
+   "expression": "連絡",
+   "note": "contact",
+   "reading": "れんらく"
+  },
+  {
+   "expression": "ワープロ",
+   "note": "word processor",
+   "reading": "ワープロ"
+  },
+  {
+   "expression": "沸かす",
+   "note": "to boil；to heat",
+   "reading": "わかす"
+  },
+  {
+   "expression": "別れる",
+   "note": "to separate",
+   "reading": "わかれる"
+  },
+  {
+   "expression": "沸く",
+   "note": "to boil；to grow hot；to get excited",
+   "reading": "わく"
+  },
+  {
+   "expression": "訳",
+   "note": "meaning；reason",
+   "reading": "わけ"
+  },
+  {
+   "expression": "忘れ物",
+   "note": "lost article",
+   "reading": "わすれもの"
+  },
+  {
+   "expression": "笑う",
+   "note": "to laugh；to smile",
+   "reading": "わらう"
+  },
+  {
+   "expression": "割合",
+   "note": "rate；ratio；percentage",
+   "reading": "わりあい"
+  },
+  {
+   "expression": "割れる",
+   "note": "to break",
+   "reading": "われる"
+  }
+ ]
+}

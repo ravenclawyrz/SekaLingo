@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 前端
+webapp/node_modules/
+webapp/.vite/
+
+# 运行时数据（不入仓库）
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 测试缓存
+.pytest_cache/
