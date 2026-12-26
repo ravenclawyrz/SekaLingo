@@ -349,6 +349,24 @@ def update(request: Request):
         raise _err("update_in_progress", str(e), 409) from e
 
 
+@router.get("/events")
+def events(request: Request, q: str = ""):
+    """活动列表（活动号+名称+国服译名+日期），q 可按活动号/名称/译名/角色名过滤；
+"""
+    c = _container(request)
+    return c.search_service.event_list(q or None)
+
+
+@router.post("/update/import-local")
+def import_local(request: Request):
+    """更新途径3：导入手动放入数据目录的剧情数据（story_jp 目录或 zip）。"""
+    c = _container(request)
+    try:
+        return c.update_service.import_local()
+    except RuntimeError as e:
+        raise _err("update_in_progress", str(e), 409) from e
+
+
 @router.get("/status")
 def status(request: Request):
     c = _container(request)

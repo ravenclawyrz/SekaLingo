@@ -10,11 +10,16 @@ class FilterCriteria:
     groups: list[str] = field(default_factory=list)          # 团体缩写 Ln/MMJ/VBS/WxS/N25/VS
     characters: list[str] = field(default_factory=list)
     event_ids: list[int] = field(default_factory=list)
-    start_date: str | None = None      # YYYY-MM-DD（剧情库无日期时以 event 顺序近似，暂存）
+    event_windows: list[tuple[str, str]] = field(default_factory=list)
+    # 活动筛选的日期窗口（活动实装日 ~ +9 天）：卡面/虚拟演唱会剧情无活动号，
+    # 按实装日期归入所属活动
+    start_date: str | None = None      # YYYY-MM-DD
     end_date: str | None = None
 
     def is_empty(self) -> bool:
-        return not (self.story_types or self.groups or self.characters or self.event_ids)
+        return not (self.story_types or self.groups or self.characters
+                    or self.event_ids or self.event_windows
+                    or self.start_date or self.end_date)
 
 
 _VS_NAMES = ("ミク", "リン", "レン", "ルカ", "MEIKO", "KAITO",
@@ -160,6 +165,19 @@ class FilterEngine:
                            for x in cands):
                     continue
             if criteria.event_ids and r.get("event_id") not in criteria.event_ids:
+                st = r.get("story_type")
+                rd2 = r.get("release_date")
+                in_window = (st in ("card", "virtual_live") and rd2 is not None
+                             and any(ws <= rd2 <= we
+                                     for ws, we in criteria.event_windows))
+                if not in_window:
+                    continue
+            rd = r.get("release_date")
+            sd = getattr(criteria, "start_date", None)
+            ed = getattr(criteria, "end_date", None)
+            if sd and (not rd or rd < sd):
+                continue
+            if ed and (not rd or rd > ed):
                 continue
             out.append(r)
         return out

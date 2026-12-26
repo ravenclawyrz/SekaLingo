@@ -59,6 +59,8 @@ export const api = {
     http.post(`/checklists/${id}/import`, { fromId, entryIds }),
   // 更新
   startUpdate: () => http.post('/update'),
+  importLocal: () => http.post('/update/import-local'),
+  events: (q = '') => http.get('/events' + (q ? '?q=' + encodeURIComponent(q) : '')),
 }
 
 export function notifyError(err, fallback = '操作失败') {

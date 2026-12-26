@@ -150,8 +150,29 @@ class DataUpdater:
             update_date = self._repo_update_date(repo_url, mirror_url) \
                 or time.strftime("%Y-%m-%d")
             _p(0.56)
+            return self._import_and_index(repo_dir, source_label, update_date,
+                                          commit_dates, _p, tmp)
+        except Exception as e:  # noqa: BLE001
+            return UpdateResult("failed", str(e))
+        finally:
+            if tmp.exists():
+                shutil.rmtree(tmp, ignore_errors=True)
 
+    def _import_and_index(self, repo_dir: Path, source_label: str,
+                          update_date: str | None,
+                          commit_dates: dict[str, str] | None,
+                          _p, tmp: Path | None = None) -> UpdateResult:
+        """导入 + 索引构建（下载更新与本地导入共用）。"""
+        try:
             # ---------- 增量导入（56% ~ 80%） ----------
+            db = StoryDatabase(self.paths.story_db())
+            db.create_schema()
+            prev_interrupted = db.get_meta("update_in_progress") == "1"
+            db.set_meta("update_in_progress", "1")
+            db.commit()
+            existing = {r["file_jp"] for r in db._con().execute(
+                "SELECT file_jp FROM stories WHERE file_jp IS NOT NULL")}
+            db._con().execute("PRAGMA synchronous=OFF")
             dates, dates_git = self._load_dates()
             importer = DataImporter(repo_dir, release_dates=dates,
                                     release_dates_git=dates_git,
@@ -192,7 +213,7 @@ class DataUpdater:
             stats = importer.import_to(
                 db, skip_files=existing, reimport_files=reimport,
                 progress_cb=lambda done, total: _p(
-                    0.50 + 0.30 * (done / max(total, 1))))
+                    0.56 + 0.24 * (done / max(total, 1))))
             reused = importer.reuse_translations(db)
             # 角色中日名对照表同步重新生成（国服新剧情更新后自动补全）；
             # 资源目录只读时跳过（不影响更新主流程）
@@ -209,10 +230,30 @@ class DataUpdater:
             _p(0.82)
 
             # ---------- 增量索引（82% ~ 100%） ----------
-            # 有新增文件，或索引不完整（如上次更新被中断：通道1-3缺失/
-            # indexed_max_line_id 落后于剧情行数）时必须构建
+            # 上次更新被中断时，先清理指向已删除行的陈旧 posting
+            # （重导删旧插新后行号失效；残留会让说话人行号集合虚胖）
             index = InvertedIndex(self.paths.index_db())
             index.create_schema()
+            # 陈旧 posting 检测：说话人通道行数超过现有台词数即存在
+            # 指向已删行的残留（中断的重导遗留），清理一次（幂等）
+            stale = int(index._con().execute(
+                "SELECT COUNT(*) FROM postings WHERE channel=4").fetchone()[0]) \
+                > int(db._con().execute(
+                    "SELECT COUNT(*) FROM lines"
+                    " WHERE speaker IS NOT NULL AND speaker != ''").fetchone()[0])
+            if prev_interrupted or stale:
+                _p(0.80)
+                con = index._con()
+                con.execute("ATTACH DATABASE ? AS storydb",
+                            (str(self.paths.story_db()),))
+                con.execute(
+                    "DELETE FROM postings WHERE line_id NOT IN"
+                    " (SELECT id FROM storydb.lines)")
+                con.commit()   # 先提交再 DETACH（事务未提交时 DETACH 会报 locked）
+                con.execute("DETACH DATABASE storydb")
+                index.commit()
+            # 有新增文件，或索引不完整（如上次更新被中断：通道1-3缺失/
+            # indexed_max_line_id 落后于剧情行数）时必须构建
             indexed_to = int(index.get_meta(META_INDEXED_MAX_LINE_ID) or 0) \
                 if index.has_rows() else 0
             analyzer_ok = self.analyzer is not None and self.analyzer.available
@@ -268,12 +309,42 @@ class DataUpdater:
                 msg += f"；重导 {min(len(reimport), stats.stories)} 个已更新文件（重新配对译文）"
             if reused:
                 msg += f"；同文回填 {reused} 行翻译"
+            db.set_meta("update_in_progress", "0")
+            db.commit()
             return UpdateResult("success", msg)
         except Exception as e:  # noqa: BLE001
             return UpdateResult("failed", str(e))
         finally:
-            if tmp.exists():
+            if tmp is not None and tmp.exists():
                 shutil.rmtree(tmp, ignore_errors=True)
+
+    # ---------- 本地数据导入（更新途径3：手动放入数据文件后一键导入） ----------
+
+    def import_local(self) -> UpdateResult:
+        """从数据目录导入手动放入的剧情数据（story_jp 目录或 zip 压缩包）。"""
+        dd = self.paths.data_dir()
+        repo_dir: Path | None = None
+        tmp: Path | None = None
+        if (dd / "story_jp").is_dir():
+            repo_dir = dd
+        else:
+            zips = sorted(dd.glob("*.zip"))
+            if zips:
+                tmp = self.paths.update_tmp_dir() / "local_extract"
+                shutil.rmtree(tmp, ignore_errors=True)
+                tmp.mkdir(parents=True, exist_ok=True)
+                try:
+                    self._extract_zip(zips[0], tmp)
+                    repo_dir = self._find_repo_root(tmp)
+                except Exception as e:  # noqa: BLE001
+                    return UpdateResult("failed", f"压缩包解析失败：{e}")
+        if repo_dir is None:
+            return UpdateResult(
+                "failed",
+                "数据目录中未找到剧情数据（请放入 story_jp 目录或仓库 zip 压缩包）")
+        return self._import_and_index(repo_dir, "本地数据文件",
+                                      time.strftime("%Y-%m-%d"), None,
+                                      None, tmp)
 
     # ---------- 内部 ----------
 

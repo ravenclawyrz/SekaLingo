@@ -13,8 +13,9 @@ if [ -x .venv/bin/python ] && .venv/bin/python -c 'import uvicorn' 2>/dev/null; 
 else
   echo "首次运行（或环境损坏）：自动安装后端依赖，约 1-2 分钟，请勿关闭窗口..."
   if ! command -v python3 >/dev/null 2>&1; then
-    echo "错误：WSL 内没有 python3。请先在 WSL 终端运行："
-    echo "  sudo apt update && sudo apt install -y python3 python3-pip python3-venv"
+    echo "错误：没有找到 python3。请先安装 Python 3.10+："
+    echo "  Windows/WSL：sudo apt update && sudo apt install -y python3 python3-pip python3-venv"
+    echo "  macOS：安装 https://www.python.org/downloads/（或 brew install python）"
     exit 1
   fi
   if python3 -m venv --clear .venv 2>/dev/null \
@@ -39,10 +40,10 @@ else
           || echo "提示：形态分析依赖（fugashi）安装失败，读音归一化与形态通配符将不可用"
         echo "安装完成。"
       else
-        echo "错误：依赖安装失败。请检查网络后在 WSL 终端重试："
+        echo "错误：依赖安装失败。请检查网络后在终端重试："
         echo "  cd '$(pwd)'"
         echo "  python3 -m pip install --user -r backend/requirements.txt"
-        echo "（若提示缺少 venv：sudo apt install -y python3-venv）"
+        echo "（缺少 venv 时：Linux sudo apt install -y python3-venv；macOS 重装 python.org 版本）"
         exit 1
       fi
     fi

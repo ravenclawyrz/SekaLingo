@@ -49,7 +49,8 @@ def _build_data(tmp_path: Path, monkeypatch=None):
     app = create_app(str(base))
     c = app.state.container
     c.story_db.create_schema()
-    DataImporter(repo).import_to(c.story_db)
+    DataImporter(repo, release_dates={
+        "event/001 テスト/evt_001 テスト.txt": "2024-06-01"}).import_to(c.story_db)
     c.index.create_schema()
     IndexBuilder(None).build(c.story_db, c.index)
     return app
@@ -237,3 +238,159 @@ def test_status_search_contraction_and_checklists(tmp_path, monkeypatch):
     # 详情 + 上下文
     d = client.get(f"/api/lines/{line_id}").json()
     assert len(d["context"]) >= 1
+
+
+def _client(tmp_path, monkeypatch):
+    return TestClient(_build_data(tmp_path, monkeypatch))
+
+
+def test_events_endpoint(tmp_path, monkeypatch):
+    """FR-6 时间筛选：活动列表接口。"""
+    r = _client(tmp_path, monkeypatch).get("/api/events")
+    assert r.status_code == 200
+    evs = r.json()
+    assert isinstance(evs, list) and len(evs) > 0
+    assert all("eventId" in e and "name" in e and "date" in e for e in evs)
+    ids = [e["eventId"] for e in evs]
+    assert ids == sorted(ids, reverse=True), "活动号应降序（最新在前）"
+
+
+def test_search_date_filter(tmp_path, monkeypatch):
+    """FR-6 时间筛选：日期范围过滤（词检索与空检索两条路径）。"""
+    c = _client(tmp_path, monkeypatch)
+    r = c.post("/api/search", json={
+        "query": "ではない", "pageSize": 10,
+        "filters": {"startDate": "2024-01-01", "endDate": "2024-12-31"}})
+    assert r.status_code == 200
+    assert r.json()["total"] > 0
+    r2 = c.post("/api/search", json={
+        "query": "", "pageSize": 10,
+        "sort": {"key": "relevance", "order": "desc"},
+        "filters": {"startDate": "2024-01-01", "endDate": "2024-12-31"}})
+    assert r2.status_code == 200
+    assert r2.json()["total"] > 0
+    r3 = c.post("/api/search", json={
+        "query": "ではない", "pageSize": 10,
+        "filters": {"startDate": "2019-01-01", "endDate": "2019-12-31"}})
+    assert r3.json()["total"] == 0
+
+
+def test_events_filter_search(tmp_path, monkeypatch):
+    """FR-6 时间筛选：按活动筛选。"""
+    c = _client(tmp_path, monkeypatch)
+    r = c.post("/api/search", json={
+        "query": "", "pageSize": 5, "filters": {"eventIds": [1]},
+        "sort": {"key": "relevance", "order": "desc"}})
+    assert r.status_code == 200
+    assert r.json()["total"] > 0
+
+
+def test_manual_data_detection(tmp_path, monkeypatch):
+    """FR-12 途径③：数据目录有 story_jp 时状态为 manual_data。"""
+    # 空库 + 数据目录放 story_jp → 引导页检测为手动数据
+    import shutil as _sh
+    base = tmp_path / "manual_base"
+    (base / "resources").mkdir(parents=True)
+    _sh.copytree(Path(__file__).resolve().parent.parent.parent / "resources",
+                 base / "resources", dirs_exist_ok=True)
+    (base / "webapp").mkdir()
+    (base / "data" / "story_jp").mkdir(parents=True)
+    monkeypatch.setenv("APPDATA", str(tmp_path / "appdata2"))
+    (tmp_path / "appdata2").mkdir()
+    app = create_app(str(base))
+    r = TestClient(app).get("/api/status")
+    assert r.status_code == 200
+    assert r.json()["state"] == "manual_data"
+
+
+def test_events_q_filter(tmp_path, monkeypatch):
+    """FR-6 增强：活动列表按 活动号/名称/译名/角色名(含简称) 过滤。"""
+    c = _client(tmp_path, monkeypatch)
+    r = c.get("/api/events?q=001")
+    assert r.status_code == 200
+    assert any(e["eventId"] == 1 for e in r.json())
+    r2 = c.get("/api/events?q=不存在的事件xyz")
+    assert r2.status_code == 200 and r2.json() == []
+    # 无 q 返回全量
+    r3 = c.get("/api/events")
+    assert r3.status_code == 200 and len(r3.json()) > 0
+    assert "nameCn" in r3.json()[0]
+
+
+def test_interrupted_index_rebuild_idempotent(tmp_path, monkeypatch):
+    """中断更新恢复：标记落后于已插入的 posting 时重建不撞主键（幂等）。"""
+    app = _build_data(tmp_path, monkeypatch)
+    c = app.state.container
+    # 模拟中断：标记落后（posting 已插入但 meta 未更新）
+    c.index.set_meta("indexed_max_line_id", "1")
+    c.index.commit()
+    from infra.index_builder import IndexBuilder
+    from infra.analysis import FugashiAnalyzer
+    n = IndexBuilder(FugashiAnalyzer()).build(c.story_db, c.index, only_after=1)
+    assert n >= 0
+    assert c.index.has_rows()
+    assert int(c.index.get_meta("indexed_max_line_id") or 0) >= 1
+
+
+def test_card_event_binding_parse(tmp_path, monkeypatch):
+    """卡面剧情文件名 (event_N) 后缀 → 活动号。"""
+    from infra.importer import DataImporter
+    assert DataImporter._parse_event_id(
+        "01 Ln_星乃一歌", "0157_星乃一歌_R4 戻ってきた笑顔 (event_10)") == 10
+    assert DataImporter._parse_event_id("146 一緒に", "146_02 テスト") == 146
+
+
+def test_holiday_anchor_events(tmp_path, monkeypatch):
+    """节日关键词 → 实装日期锚点（容差2天），最长关键词优先。"""
+    c = _client(tmp_path, monkeypatch)
+    svc = c.app.state.container.search_service
+    evs = [
+        {"eventId": 1, "name": "一周年", "nameJp": None, "nameCn": None,
+         "date": "2021-09-30"},
+        {"eventId": 2, "name": "バレンタイン", "nameJp": None, "nameCn": None,
+         "date": "2021-01-31"},
+        {"eventId": 3, "name": "ホワイトデー", "nameJp": None, "nameCn": None,
+         "date": "2021-02-28"},
+    ]
+    assert [e["eventId"] for e in svc._filter_events_by_q(evs, "周年")] == [1]
+    assert [e["eventId"] for e in svc._filter_events_by_q(evs, "情人节")] == [2]
+    assert [e["eventId"] for e in svc._filter_events_by_q(evs, "白色情人节")] == [3]
+    # 白情 与 白色情人节 同锚点
+    assert [e["eventId"] for e in svc._filter_events_by_q(evs, "白情")] == [3]
+
+
+def test_event_search_strict_rules(tmp_path, monkeypatch):
+    """活动搜索细化规则：括号角色限定/ASCII精确/排除/长匹配开关。"""
+    c = _client(tmp_path, monkeypatch)
+    svc = c.app.state.container.search_service
+    evs = [
+        {"eventId": 14, "name": "満たされないペイルカラー",
+         "nameJp": "14 満たされないペイルカラー (N25_東雲絵名)",
+         "nameCn": None, "date": "2020-10-05"},
+        {"eventId": 12, "name": "バレンタイン前夜",
+         "nameJp": "12 バレンタイン前夜 (N25_暁山瑞希)",
+         "nameCn": None, "date": "2021-01-31"},
+        {"eventId": 15, "name": "ホワイトデー前夜",
+         "nameJp": "15 ホワイトデー前夜 (MMJ_桃井愛莉)",
+         "nameCn": None, "date": "2021-02-28"},
+        {"eventId": 201, "name": "Show 'em what's up",
+         "nameJp": "201 Show 'em what's up！ (VBS_白石杏)",
+         "nameCn": None, "date": "2025-06-20"},
+        {"eventId": 215, "name": "Mix&Make Party Time",
+         "nameJp": "215 Mix&Make Party Time!! (Mix_巡音ルカ-VS)",
+         "nameCn": None, "date": "2026-04-18"},
+    ]
+    # luka：只返回括号内为巡音ルカ 的活动（ペイルカラー 的 ルカ 子串不误中）
+    assert [e["eventId"] for e in svc._filter_events_by_q(evs, "luka")] == [215]
+    # an：白石杏相关优先
+    assert [e["eventId"] for e in svc._filter_events_by_q(evs, "an")] == [201]
+    # 情人节/白情 排除 12/15
+    assert all(e["eventId"] != 12 for e in svc._filter_events_by_q(evs, "情人节"))
+    assert all(e["eventId"] != 15 for e in svc._filter_events_by_q(evs, "白色情人节"))
+    # 长匹配短开关：名称是输入的一部分
+    assert [e["eventId"] for e in svc._filter_events_by_q(
+        evs, "白石杏の曲", allow_long_match=True)] == [201]
+    assert svc._filter_events_by_q(evs, "白石杏の曲", allow_long_match=False) == []
+    # 输入是名称的一部分：始终允许
+    assert [e["eventId"] for e in svc._filter_events_by_q(
+        evs, "白石", allow_long_match=False)] == [201]

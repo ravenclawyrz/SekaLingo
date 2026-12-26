@@ -27,7 +27,8 @@ MYSEKAI_ANCHOR_EVENT = 144
 #     避免按序配对整体错位；其他类型仍按序配对）
 # v8：对齐升级为 DNA 式半全局动态规划（替换矩阵 + 行类型加权空位罚分，
 #     全局最优，取代 difflib 分块启发式）
-MATCHING_VERSION = "v8"
+# v9：卡面剧情文件名 (event_N) 后缀解析为所属活动号（活动筛选覆盖卡面剧情）
+MATCHING_VERSION = "v9"
 
 # CN 转场标记（与 JP MARKER_TEXTS 一一对应）
 CN_MARKER_TEXTS = {"背景切换", "黑屏转场", "白屏转场", "回忆切入", "回忆切出"}
@@ -810,6 +811,10 @@ class DataImporter:
 
     @staticmethod
     def _parse_event_id(story_key: str, episode_id: str) -> int | None:
+        # 卡面剧情文件名带 (event_N) 后缀 → 所属活动；优先于目录编号
+        m = re.search(r"\(event_(\d+)\)", episode_id)
+        if m:
+            return int(m.group(1))
         m = re.match(r"(\d+)", story_key)
         if m:
             return int(m.group(1))

@@ -22,7 +22,7 @@ from infra.static_hosting import mount_static
 
 
 def create_app(base_dir=None) -> FastAPI:
-    app = FastAPI(title="SekaLingo（語学のセカイ）", version="1.0.0")
+    app = FastAPI(title="SekaLingo（語学のセカイ）", version="1.1.0")
     app.state.container = create_container(base_dir)
     app.include_router(api_router)
     mount_static(app, app.state.container.paths.web_dist())

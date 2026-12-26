@@ -110,8 +110,11 @@ class InvertedIndex(InvertedIndexReader):
     # ---------- 写入（构建期） ----------
 
     def insert_rows(self, rows: list[tuple]) -> None:
+        # INSERT OR REPLACE：更新被中断时标记可能落后于已插入的 posting，
+        # 恢复构建必须幂等（否则撞主键 UNIQUE constraint failed）
         self._con().executemany(
-            "INSERT INTO postings (gram, channel, line_id, positions) VALUES (?,?,?,?)", rows)
+            "INSERT OR REPLACE INTO postings"
+            " (gram, channel, line_id, positions) VALUES (?,?,?,?)", rows)
 
     def upsert_gram_counts(self, counts: dict[tuple[str, int], int]) -> None:
         """增量更新 gram_stats：存在则累加，否则插入。"""

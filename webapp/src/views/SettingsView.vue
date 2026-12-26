@@ -208,6 +208,10 @@ async function doUpdate() {
       <el-form-item label="归纳每批条目数">
         <el-input-number v-model="form.summary_batch_size" :min="1" :max="50" />
       </el-form-item>
+        <el-form-item label="每条目归纳默认展示条数">
+          <el-input-number v-model="form.summary_top_n" :min="1" :max="20" size="small" />
+          <span class="setting-tip">归纳时每条目默认展示的相关度最高的例句数</span>
+        </el-form-item>
       <el-form-item label="每条目默认展示">
         <el-input-number v-model="form.summary_top_n" :min="1" :max="50" />
       </el-form-item>

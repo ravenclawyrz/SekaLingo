@@ -37,6 +37,23 @@ class DataUpdateService:
                                 else self._state["progress"]})
             self._state["state"] = result.state
 
+    def import_local(self) -> dict:
+        """更新途径3：从数据目录导入手动放入的数据（后台执行）。"""
+        if self._state["running"]:
+            raise RuntimeError("update_in_progress")
+        self._state = {"running": True, "progress": 0.0, "message": "",
+                       "state": "running"}
+        threading.Thread(target=self._run_local, daemon=True).start()
+        return {"started": True}
+
+    def _run_local(self) -> None:
+        result = self.updater.import_local()
+        self._state = {"running": False,
+                       "progress": 1.0 if result.state == "success"
+                       else self._state["progress"],
+                       "message": result.message,
+                       "state": result.state}
+
     def status(self) -> dict:
         with self._lock:
             return dict(self._state)

@@ -1,6 +1,8 @@
 """路径解析（对应设计 6.3 paths.py）：数据目录与用户数据目录。"""
 from __future__ import annotations
 
+import sys
+
 import os
 from pathlib import Path
 
@@ -23,6 +25,8 @@ class AppPaths:
             d = Path(override)
         elif os.environ.get("APPDATA"):
             d = self.base / "data"
+        elif sys.platform == "darwin":
+            d = Path.home() / "Library" / "Application Support" / "pjsk-search"
         else:
             d = Path.home() / ".local" / "share" / "pjsk-search"
         d.mkdir(parents=True, exist_ok=True)

@@ -234,10 +234,13 @@ def test_char_rank_empty_search_ordering(c):
 
 
 def test_empty_search_release_order_newest(c):
-    """空检索 + 角色筛选 + 实装时间降序：最新内容（活动 230）在最前。"""
+    """空检索 + 角色筛选 + 实装时间降序：最新内容在最前（随数据更新动态断言）。"""
+    latest = c.story_db._con().execute(
+        "SELECT MAX(event_id) FROM stories WHERE story_type='event'").fetchone()[0]
     r = c.search_service.search("", {}, {"characters": ["まふゆ"]},
                                 sort=SortSpec(key="release", order="desc"), page_size=3)
-    assert r["items"][0]["source"]["storyKey"].startswith("230"), "25時 Memories 应为最新"
+    assert r["items"][0]["source"]["storyKey"].startswith(str(latest)), \
+        f"最新活动 {latest} 应在最前"
 
 
 def test_summarize_entry_ids(c):

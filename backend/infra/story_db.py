@@ -145,6 +145,15 @@ class StoryDatabase:
             self._local.con = con
         return con
 
+    def has_tables(self) -> bool:
+        """库文件存在但尚无表（预热线程等意外创建的空文件）时视为无数据。"""
+        try:
+            return self._con().execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table'"
+                " AND name='stories'").fetchone() is not None
+        except sqlite3.Error:
+            return False
+
     def commit(self) -> None:
         self._con().commit()
 
@@ -243,8 +252,8 @@ class StoryDatabase:
         try:
             cache = {}
             for r in self._con().execute(
-                    "SELECT id, story_type, story_key, event_id, release_order"
-                    " FROM stories"):
+                    "SELECT id, story_type, story_key, event_id, release_order,"
+                    " release_date FROM stories"):
                 sk = r["story_key"] or ""
                 g = None
                 m = _re.search(r"[（(](Ln|MMJ|VBS|WxS|N25|VS)[_)）]", sk)
@@ -266,6 +275,7 @@ class StoryDatabase:
                 cache[r["id"]] = {"story_type": r["story_type"],
                                   "event_id": r["event_id"],
                                   "release_order": r["release_order"],
+                                  "release_date": r["release_date"],
                                   "group_name": g}
             # 回填 stories.group_name 列（一次性，供 SQL 团体过滤使用）
             try:
@@ -306,6 +316,7 @@ class StoryDatabase:
                                 "story_type": s.get("story_type"),
                                 "event_id": s.get("event_id"),
                                 "release_order": s.get("release_order", 0),
+                                "release_date": s.get("release_date"),
                                 "group_name": s.get("group_name")}
         return out
 

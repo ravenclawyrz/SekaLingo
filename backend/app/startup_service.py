@@ -17,7 +17,11 @@ class StartupService:
         前端会频繁轮询 /api/status，逐次全量检查会让整个应用明显变慢。
         """
         import time as _time
-        if not self.db.path.exists():
+        if not self.db.path.exists() or not self.db.has_tables():
+            dd = self.db.path.parent
+            if (dd / "story_jp").is_dir() or list(dd.glob("*.zip")):
+                return {"state": "manual_data", "progress": None,
+                        "dataVersion": None}
             return {"state": "missing", "progress": None, "dataVersion": None}
         mtime = self.db.path.stat().st_mtime
         cached = getattr(self, "_verify_cache", None)

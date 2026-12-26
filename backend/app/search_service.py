@@ -96,6 +96,8 @@ class SearchService:
         out: list[dict] = []
         from domain.filtering import _input_terms
         qterms = _input_terms(q) if q else set()
+        ql = q.lower()
+        ranked_mains: list[tuple[int, dict]] = []
         for mc in self.main_characters:
             if q:
                 mc_fields = [mc["jp"], mc["cn"], mc["short"],
@@ -103,13 +105,35 @@ class SearchService:
                              mc.get("abbr", "")]
                 if not any(t in f or f in t for t in qterms for f in mc_fields if f):
                     continue
-            out.append({
+            # 匹配程度排序（0 最优先）：
+            # 0 = 任一字段精确相等（含罗马音/简称精确命中）
+            # 1 = 输入是中日全名/短名/读音的一部分（「白石」→白石杏）
+            # 2 = 中日字段是输入的一部分（长输入包含，如「小豆泽心羽毛球」）
+            # 3 = 输入是简称/罗马音的一部分（kohane ⊂ azusawa kohane）
+            # 4 = 简称/罗马音是输入的一部分（「kohane」包含 an）——最后
+            rank = 4
+            if ql:
+                cjk = [mc["jp"].lower(), mc["cn"].lower(),
+                       mc["short"].lower(), mc.get("reading", "").lower()]
+                ascii_f = [mc.get("romaji", "").lower(),
+                           mc.get("abbr", "").lower()]
+                if ql in cjk or ql in ascii_f:
+                    rank = 0
+                elif any(ql in f for f in cjk if f):
+                    rank = 1
+                elif any(f and f in ql for f in cjk):
+                    rank = 2
+                elif any(f and ql in f for f in ascii_f):
+                    rank = 3
+            ranked_mains.append((rank, {
                 "speaker": mc["short"],
                 "cn": mc["cn"],
                 "jpFull": mc["jp"],
                 "cnFull": mc["cn"],
                 "count": counts.get(mc["short"], 0),
-            })
+            }))
+        ranked_mains.sort(key=lambda t: (t[0], -t[1]["count"]))
+        out.extend(item for _, item in ranked_mains)
         # 特殊角色「无说话人」（speaker 为空的台词），别名：滚木、棍母
         if not q or q in (NARRATION_NAME, "滚木", "棍母"):
             out.append({
@@ -143,9 +167,13 @@ class SearchService:
         # 空查询（全通配符）：仅在带筛选时允许，SQL 直接按筛选条件取行，
         # 结果不超过 1000 条时不提示「结果过多」；无筛选时按输入校验拒绝
         effective = filters and any(filters.get(k) for k in (
-            "storyTypes", "groups", "characters", "eventIds"))
+            "storyTypes", "groups", "characters", "eventIds",
+            "startDate", "endDate"))
         if (not q or all(ch in "〜～~∼…" for ch in q)) and not effective:
             raise InputError("请输入查询内容（设置筛选条件后可留空查询全部）")
+        if filters and filters.get("eventIds"):
+            filters = dict(filters)
+            filters["eventWindows"] = self._event_windows(filters["eventIds"])
         if q in ("", "〜", "～", "~") and effective:
             return self._search_all(settings, filters, sort, page, page_size)
         scored = self._execute(q, settings, filters)  # [(score, MatchInfo)]
@@ -207,8 +235,21 @@ class SearchService:
             params += sts
         eids = f.get("eventIds") or []
         if eids:
-            conds.append("s.event_id IN (%s)" % ",".join("?" * len(eids)))
+            wcond = ["s.event_id IN (%s)" % ",".join("?" * len(eids))]
             params += eids
+            for ws, we in (f.get("eventWindows") or []):
+                wcond.append("(s.story_type IN ('card','virtual_live')"
+                             " AND s.release_date BETWEEN ? AND ?)")
+                params += [ws, we]
+            conds.append("(" + " OR ".join(wcond) + ")")
+        sd = f.get("startDate") or None
+        if sd:
+            conds.append("s.release_date >= ?")
+            params.append(sd)
+        ed = f.get("endDate") or None
+        if ed:
+            conds.append("s.release_date <= ?")
+            params.append(ed)
         chars = f.get("characters") or []
         char_ids = self._character_ids(chars) if chars else None
         if chars and char_ids is None:
@@ -393,6 +434,9 @@ class SearchService:
             groups=filters.get("groups") or [],
             characters=[] if skip_characters else (filters.get("characters") or []),
             event_ids=filters.get("eventIds") or [],
+            event_windows=[tuple(w) for w in (filters.get("eventWindows") or [])],
+            start_date=filters.get("startDate") or None,
+            end_date=filters.get("endDate") or None,
         )
         if criteria.is_empty():
             return scored
@@ -402,6 +446,139 @@ class SearchService:
                                   self.main_characters):
                 out.append((score, m, row))
         return out
+
+    def _event_windows(self, event_ids: list[int]) -> list[tuple[str, str]]:
+        """活动实装日 ~ +9 天的日期窗口（卡面/虚拟演唱会剧情按日期归入活动）。"""
+        from datetime import date as _date, timedelta as _td
+        out = []
+        try:
+            marks = ",".join("?" * len(event_ids))
+            for r in self.db._con().execute(
+                    f"SELECT event_id, MIN(release_date) d FROM stories"
+                    f" WHERE story_type='event' AND event_id IN ({marks})"
+                    f" AND release_date IS NOT NULL GROUP BY event_id",
+                    event_ids):
+                end = _date.fromisoformat(r["d"]) + _td(days=9)
+                out.append((r["d"], end.isoformat()))
+        except Exception:  # noqa: BLE001
+            pass
+        return out
+
+    def event_list(self, q: str | None = None) -> list[dict]:
+        """活动列表（活动号+日文名+国服译名+最早实装日期），供前端筛选。
+
+        q 非空时过滤：活动号 / 日文名 / 国服译名 / 26 位主要角色
+        （名称、假名读音、罗马音、英文简称——与角色筛选同一套数据，
+        经角色名反查活动名中出现的角色）。
+        """
+        import re as _re
+        try:
+            con = self.db._con()
+            cur = con.execute(
+                "SELECT event_id, MIN(story_key) AS name, MIN(release_date) AS date"
+                " FROM stories WHERE story_type='event' AND event_id IS NOT NULL"
+                " GROUP BY event_id ORDER BY event_id DESC")
+            cn_map: dict[int, str] = {}
+            jp_map: dict[int, str] = {}
+            for r in con.execute(
+                    "SELECT event_id, file_jp, file_cn FROM stories"
+                    " WHERE story_type='event'"):
+                if r["event_id"] not in jp_map and r["file_jp"]:
+                    jp_parts = r["file_jp"].replace("\\", "/").split("/")
+                    if len(jp_parts) >= 2:
+                        jp_map[r["event_id"]] = jp_parts[1]
+                if r["event_id"] not in cn_map and r["file_cn"]:
+                    parts = r["file_cn"].replace("\\", "/").split("/")
+                    if len(parts) >= 2:
+                        cn_map[r["event_id"]] = parts[1]
+            evs = [{"eventId": r["event_id"], "name": r["name"],
+                    "nameJp": jp_map.get(r["event_id"]),
+                    "nameCn": cn_map.get(r["event_id"]),
+                    "date": r["date"]} for r in cur]
+            if q:
+                evs = self._filter_events_by_q(evs, q)
+            return evs
+        except Exception:  # noqa: BLE001
+            return []
+
+    def _filter_events_by_q(self, evs: list[dict], q: str) -> list[dict]:
+        """活动列表按输入过滤：活动号/名称/译名 + 角色名反查（只认名称
+        括号内的角色后缀，避免 ルカ 误中 ペイルカラー 类子串）。
+        """
+        import re as _re
+        ql = q.lower().strip()
+        if not ql:
+            return evs
+        # 角色匹配分级：
+        # 强角色 = 字段精确相等（含罗马音/简称精确）或中日字段包含（长输入包含受开关控制）
+        # 弱角色 = 简称/罗马音与输入互相包含（kohane ⊂ azusawa kohane / an ⊂ kohane）
+        # 命中活动时：强角色 → 最前；弱角色 → 排在文本与锚点命中之后
+        chars_strong: set[str] = set()
+        chars_weak3: set[str] = set()   # 输入 ⊂ 简称/罗马音（kohane ⊂ azusawa kohane）
+        chars_weak4: set[str] = set()   # 简称/罗马音 ⊂ 输入（kohane 包含 an）
+        for mc in self.main_characters:
+            cjk = [mc.get("jp", ""), mc.get("cn", ""), mc.get("short", ""),
+                   mc.get("reading", "")]
+            ascii_f = [mc.get("romaji", ""), mc.get("abbr", "")]
+            names = {x for x in (mc.get("short", ""), mc.get("jp", ""),
+                                 mc.get("cn", "")) if x}
+            if any(ql == f.lower() for f in cjk + ascii_f if f) \
+               or any(f and ql in f.lower() for f in cjk) \
+               or any(f and f.lower() in ql for f in cjk):
+                chars_strong.update(names)
+            elif any(f and ql in f.lower() for f in ascii_f):
+                chars_weak3.update(names)
+            elif any(f and f.lower() in ql for f in ascii_f):
+                chars_weak4.update(names)
+        # 节日关键词 → 实装日期锚点（月-日），容差 2 天；
+        # 排除开服期恰好落在锚点附近的活动（12/15 期非情人节/白情活动）
+        HOLIDAY_ANCHORS = {
+            "周年": ([(9, 30)], set()),
+            "新年": ([(12, 31)], set()),
+            "情人节": ([(1, 31)], {12}),
+            "白色情人节": ([(2, 28), (2, 29)], {15}),
+            "白情": ([(2, 28), (2, 29)], {15}),
+        }
+        anchors = None
+        for k in sorted(HOLIDAY_ANCHORS, key=len, reverse=True):
+            if k in ql:
+                anchors = (HOLIDAY_ANCHORS[k][0], HOLIDAY_ANCHORS[k][1])
+                break
+        ranked: list[tuple[int, dict]] = []  # (匹配程度: 0括号角色/1锚点/2文本, 活动)
+        for e in evs:
+            blob = (f"{e['eventId']} {e['name']} {e.get('nameJp') or ''} "
+                    f"{e.get('nameCn') or ''}").lower()
+            if ql in blob:
+                ranked.append((2, e))
+                continue
+            brackets = " ".join(_re.findall(r"[（(]([^)）]*)[)）]",
+                                           f"{e.get('nameJp') or ''} "
+                                           f"{e.get('nameCn') or ''}"))
+            # 强角色括号命中 → 最前（0）；弱3级 → 锚点之后（3）；弱4级 → 最后（4）
+            if any(c and c in brackets for c in chars_strong):
+                ranked.append((0, e))
+                continue
+            if any(c and c in brackets for c in chars_weak3):
+                ranked.append((3, e))
+                continue
+            if any(c and c in brackets for c in chars_weak4):
+                ranked.append((4, e))
+                continue
+            if anchors and e.get("date"):
+                from datetime import date as _d
+                try:
+                    d = _d.fromisoformat(e["date"])
+                except ValueError:
+                    continue
+                if e["eventId"] in anchors[1]:
+                    continue
+                doy = (d.month, d.day)
+                if any(abs((doy[0] * 31 + doy[1]) - (a[0] * 31 + a[1])) <= 2
+                       for a in anchors[0]):
+                    ranked.append((1, e))
+        # 匹配程度高者在前，同程度按活动号新在前
+        ranked.sort(key=lambda t: (t[0], -t[1]["eventId"]))
+        return [e for _, e in ranked]
 
     def _fetch_items(self, ranked: list[tuple], settings: dict | None = None) -> list[dict]:
         """仅对给定命中取完整行并组装条目（分页后的 50 条，或归纳的 top N）。"""

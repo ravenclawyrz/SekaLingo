@@ -20,7 +20,7 @@ async function check() {
       router.replace('/')
       return
     }
-    state.value = 'no_data'
+    state.value = s.state === 'manual_data' ? 'manual_data' : 'no_data'
     updating.value = !!s.updating
     if (s.updating) {
       progress.value = Math.round((s.updateProgress || 0) * 100)
@@ -30,6 +30,18 @@ async function check() {
     }
   } catch {
     state.value = 'error'
+  }
+}
+
+async function doImportLocal() {
+  updating.value = true
+  updateMessage.value = '正在导入本地数据文件…'
+  try {
+    await api.importLocal()
+    ElMessage.info('导入已开始，请稍候…')
+  } catch (e) {
+    updating.value = false
+    ElMessage.error(e.message || '导入启动失败')
   }
 }
 
@@ -84,6 +96,15 @@ onUnmounted(() => clearInterval(timer))
       <template v-if="state === 'loading'">
         <p>正在检查剧情数据与索引…</p>
         <el-progress :percentage="100" :indeterminate="true" />
+      </template>
+      <template v-else-if="state === 'manual_data'">
+        <el-alert type="success" :closable="false" title="检测到手动放入的数据文件"
+                  description="数据目录中发现了剧情数据（story_jp 目录或 zip 压缩包），点击下方按钮即可导入并重建索引。" />
+        <div class="row">
+          <el-button type="primary" :loading="updating" @click="doImportLocal">导入本地数据文件</el-button>
+          <span class="msg">{{ updateMessage }}</span>
+        </div>
+        <el-progress v-if="updating" :percentage="progress" :stroke-width="8" class="up-progress" />
       </template>
       <template v-else-if="state === 'no_data'">
         <el-alert type="warning" :closable="false" title="请先更新剧情数据"

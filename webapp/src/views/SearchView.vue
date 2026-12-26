@@ -13,7 +13,11 @@ import { QuestionFilled } from '@element-plus/icons-vue'
 const route = useRoute()
 const settings = ref({})
 const query = ref('')
-const filters = reactive({ storyTypes: [], groups: [], characters: [], eventIds: [] })
+const filters = reactive({ storyTypes: [], groups: [], characters: [], eventIds: [],
+  startDate: null, endDate: null })
+const dateRange = ref(null)
+const eventOptions = ref([])
+const eventInput = ref('')
 const sort = reactive({ key: 'relevance', order: 'desc' })
 const tiebreak = ref('asc')   // 相关度同分时实装时间方向（持久化设置）
 const page = ref(1)
@@ -71,6 +75,9 @@ function insertWildcard(w) {
 
 onMounted(async () => {
   try {
+    eventOptions.value = await api.events()
+  } catch { /* 活动列表失败不影响搜索 */ }
+  try {
     settings.value = await api.getSettings()
     pageSize.value = settings.value.page_size || 50
     // 初始排序与筛选跟随默认设置
@@ -125,6 +132,7 @@ async function doSearch(p = 1) {
   // 设置了筛选时可留空（全通配符查询）；无筛选时必须输入内容
   const hasFilters = filters.storyTypes.length || filters.groups.length
     || filters.characters.length || filters.eventIds.length
+    || filters.startDate || filters.endDate
   if (!raw && !hasFilters) return
   loading.value = true
   try {
@@ -151,11 +159,38 @@ async function onTiebreakChange() {
   }
 }
 
+function queryEvents(q, cb) {
+  // 后端过滤：活动号/日文名/国服译名/角色名（读音·罗马音·简称）均可命中
+  api.events(q || '').then(cb).catch(() => cb([]))
+}
+
+function onEventSelect(item) {
+  filters.eventIds = [item.eventId]
+  if (result.value) doSearch(1)
+}
+
+function onEventInput(v) {
+  if (!v) {
+    filters.eventIds = []
+    if (result.value) doSearch(1)
+  }
+}
+
+function onDateRange(v) {
+  filters.startDate = v && v[0] ? v[0] : null
+  filters.endDate = v && v[1] ? v[1] : null
+  if (result.value) doSearch(1)
+}
+
 function clearFilters() {
   filters.storyTypes = []
   filters.groups = []
   filters.characters = []
   filters.eventIds = []
+  eventInput.value = ''
+  filters.startDate = null
+  filters.endDate = null
+  dateRange.value = null
   if (result.value) doSearch(1)
 }
 
@@ -209,7 +244,7 @@ function openDetail(item) {
           <el-table-column prop="2" label="例句/示例" min-width="220" />
         </el-table>
         <p class="help-tip">用法：与普通文本或「〜」组合使用，标记与相邻文本默认紧邻（间距 0）。<br/>
-          例：[V基本]そうだ（传闻）、[Vます]そうだ / [A1語幹]そうだ（様态）、[数量]だけ、[用連体]のに。<br/>
+          例：[V基本]そうだ（传闻）、[Vます]そうだ / [A1語幹]そうだ（様态）、[N]だけ、[用連体]のに。<br/>
           标记括号支持三种字体：英文半角 [ ]、日文全角 ［ ］、中文 【 】，混用亦可。<br/>
           并列查询与可选括号（斜线、小括号）仅在清单条目的「实际查询」中使用，搜索框为字面查询。</p>
       </el-dialog>
@@ -235,6 +270,23 @@ function openDetail(item) {
             </template>
           </el-autocomplete>
           <span class="filter-hint">空白角色台词输入「无说话人」</span>
+        </div>
+        <div class="filters2">
+          <el-autocomplete v-model="eventInput" clearable
+                           placeholder="活动（搜索或选择，匹配活动号/日文名/中文译名）"
+                           style="width: 230px"
+                           :fetch-suggestions="queryEvents"
+                           @select="onEventSelect" @change="onEventInput">
+            <template #default="{ item }">
+              <span>{{ item.eventId }} {{ item.name.replace(/^\d+ /, '') }}</span>
+              <span v-if="item.nameCn" class="ev-cn">（{{ item.nameCn }}）</span>
+              <span class="sp-cnt">{{ item.date }}</span>
+            </template>
+          </el-autocomplete>
+          <el-date-picker v-model="dateRange" type="daterange" clearable
+                          value-format="YYYY-MM-DD"
+                          start-placeholder="开始日期" end-placeholder="结束日期"
+                          style="width: 240px" @change="onDateRange" />
           <el-button size="small" text @click="clearFilters">清除筛选</el-button>
         </div>
         <div class="sorts">
@@ -299,6 +351,7 @@ function openDetail(item) {
 .help-btn { color: #909399; }
 .help-tip { font-size: 12px; color: #909399; margin-top: 10px; line-height: 1.8; }
 .filters { display: flex; gap: 8px; align-items: center; }
+.filters2 { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .sorts { display: flex; gap: 8px; align-items: center; }
 .ps { font-size: 12px; color: #909399; display: flex; align-items: center; gap: 4px; }
 .results { margin-top: 12px; }

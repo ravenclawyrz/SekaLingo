@@ -50,6 +50,8 @@
 
 > 想用 WSL 运行：双击 [配置.bat](配置.bat)（图形界面）把 MODE 改为 wsl 即可——后端跑在 WSL 内，无需 Windows Python。
 
+**macOS**：双击 [start.command](start.command)（首次可能需右键 →「打开」以通过系统安全检查），或在终端运行 `bash start.sh`——自动创建虚拟环境、安装依赖、就绪后打开浏览器。
+
 **Linux / WSL 内手动运行**：
 
 ```bash
@@ -81,7 +83,7 @@ cd webapp && npm install && npm run build && cd ..
 
 ## 3 系统要求
 
-- Windows 10/11（推荐，双击即用、无需预装任何东西）或任意 Linux（含 WSL 内直接运行）
+- Windows 10/11（推荐，双击即用、无需预装任何东西）、macOS（双击 start.command）或任意 Linux（含 WSL 内直接运行）
 - 内存 ≥ 2GB（后端常驻约数百 MB）
 - 磁盘 ≥ 2GB（剧情数据 + 索引）
 - 首次使用需联网下载剧情数据（之后除「一键更新」外全部离线可用）
@@ -111,7 +113,7 @@ cd webapp && npm install && npm run build && cd ..
 
 ### 5.2 筛选与排序
 
-- **筛选**：剧情类型（主线/活动/卡面/区域对话/虚拟演唱会/生日·纪念）、团体（Ln/MMJ/VBS/WxS/25時/VS）、角色（支持中日全名、假名、罗马音、简称；空白台词输入「无说话人」）、时间（日历范围或按活动选择）；各维度可组合，可先设筛选再搜索
+- **筛选**：剧情类型（主线/活动/卡面/区域对话/虚拟演唱会/生日·纪念）、团体（Ln/MMJ/VBS/WxS/25時/VS）、角色（支持中日全名、假名、罗马音、简称；空白台词输入「无说话人」）、时间（日期范围选择 + 活动搜索选择：活动框匹配活动号/日文名/国服译名/26 位角色名·读音·简称，支持节日关键词「周年/新年/情人节/白色情人节·白情」按实装日期匹配；活动筛选包含该活动的活动/卡面/虚拟演唱会三类剧情）；各维度可组合，可先设筛选再搜索
 - **空检索**：设置筛选后搜索框留空提交，可浏览符合条件的全部台词
 - **排序**：相关度（高→低/低→高，同分时实装时间方向可调）/ 实装时间（同时间按相关度从高到低）；超 1000 条会提示「结果过多」
 
@@ -171,7 +173,10 @@ cd webapp && npm install && npm run build && cd ..
 国服尚未更新的内容显示「暂无翻译」；已更新内容的个别对齐错误可点 ⚠ 标记（推断译文会标注「译文推测」）。
 
 **Q：数据存在哪里？重装会丢吗？**
-剧情数据与索引存于数据目录（WSL：`~/.local/share/pjsk-search`；Windows：项目 `data/`），收藏/设置/清单等用户数据独立存于 `~/.pjsk_searcher`（或 `%APPDATA%\PJSK例句检索`），删除软件目录不丢用户数据。
+剧情数据与索引存于数据目录（Windows：项目 `data/`；macOS：`~/Library/Application Support/pjsk-search`；WSL/Linux：`~/.local/share/pjsk-search`），收藏/设置/清单等用户数据独立存于 `~/.pjsk_searcher`（Windows 为 `%APPDATA%\PJSK例句检索`），删除软件目录不丢用户数据。
+
+**Q：想手动放入数据文件再导入？**
+把符合格式的数据（story_jp 目录或仓库 zip）放入数据目录后启动，引导页会检测到并提供「导入本地数据文件」按钮。
 
 **Q：Windows 模式下查询明显比 WSL 慢？**
 多数是 Windows Defender 对 SQLite 数据库文件逐次实时扫描造成的（大量小随机读会放大数倍）。在管理员 PowerShell 中为数据目录添加排除即可恢复：
@@ -224,6 +229,7 @@ SekaLingo/
 │   └── checklists_extra/    # 额外示例清单（不自动导入，可手动导入）
 ├── docs/                    # 需求规约、设计模型、详细设计、测试报告、人机协作开发经验报告
 ├── 启动.bat / 打开网页.bat   # Windows 一键启动（默认 Windows Python 模式）
+├── start.command             # macOS 双击启动
 ├── 配置.bat                 # 图形化启动配置（Windows 自带 PowerShell 实现）
 ├── 恢复出厂设置.bat        # 一键清空数据（恢复全新安装状态）
 ├── config.bat               # 启动配置文件（也可用记事本直接编辑）
@@ -231,4 +237,4 @@ SekaLingo/
 └── README.md
 ```
 
-数据目录（运行时生成，不入仓库）：剧情库与索引（WSL：`~/.local/share/pjsk-search`，可用环境变量 `PJSK_DATA_DIR` 覆盖；Windows：项目 `data/`）；用户数据（收藏/设置/清单/置顶/译文标记，`~/.pjsk_searcher` 或 `%APPDATA%\PJSK例句检索`）。
+数据目录（运行时生成，不入仓库）：剧情库与索引（Windows：项目 `data/`；macOS：`~/Library/Application Support/pjsk-search`；WSL/Linux：`~/.local/share/pjsk-search`，可用环境变量 `PJSK_DATA_DIR` 覆盖）；用户数据（收藏/设置/清单/置顶/译文标记，`~/.pjsk_searcher` 或 `%APPDATA%\PJSK例句检索`）。

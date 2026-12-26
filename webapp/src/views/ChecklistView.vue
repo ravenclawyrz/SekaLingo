@@ -32,7 +32,11 @@ const summarySort = ref('relevance')   // 归纳排序：relevance / release（�
 const tiebreak = ref('asc')             // 相关度同分时实装时间方向（持久化设置）
 const summaryOrder = ref('desc')       // 排序方向：desc / asc（初始值跟随默认设置）
 const showFilterBar = ref(false)       // 筛选/排序设置展开开关
-const filters = ref({ storyTypes: [], groups: [], characters: [], eventIds: [] })
+const filters = ref({ storyTypes: [], groups: [], characters: [], eventIds: [],
+  startDate: null, endDate: null })
+const dateRange = ref(null)
+const eventOptions = ref([])
+const eventInput = ref('')
 const characterInput = ref('')
 const storyTypeOptions = Object.entries(STORY_TYPE_LABELS).map(([v, l]) => ({ value: v, label: l }))
 const groupOptions = Object.entries(GROUP_LABELS).map(([v, l]) => ({ value: v, label: l }))
@@ -78,6 +82,7 @@ onMounted(async () => {
     tiebreak.value = settings.value.tiebreak_release_order || 'asc'
     filters.value.storyTypes = settings.value.default_story_types || []
     filters.value.groups = settings.value.default_groups || []
+    eventOptions.value = await api.events()
   } catch (e) {
     ElMessage.error(e.message)
   }
@@ -180,6 +185,29 @@ function onSummarySortChange() {
 function onCharacterFilter(v) {
   filters.value.characters = v ? [v] : []
   if (summary.value.length && !summarizing.value) onSummarize()
+}
+
+function queryEvents(q, cb) {
+  // 后端过滤：活动号/日文名/国服译名/角色名（读音·罗马音·简称）均可命中
+  api.events(q || '').then(cb).catch(() => cb([]))
+}
+
+function onEventSelect(item) {
+  filters.value.eventIds = [item.eventId]
+  onFilterChange()
+}
+
+function onEventInput(v) {
+  if (!v) {
+    filters.value.eventIds = []
+    onFilterChange()
+  }
+}
+
+function onDateRange(v) {
+  filters.value.startDate = v && v[0] ? v[0] : null
+  filters.value.endDate = v && v[1] ? v[1] : null
+  onFilterChange()
 }
 
 function onFilterChange() {
@@ -476,6 +504,25 @@ function openDetail(item, sourceQuery = null) {
             </template>
           </el-autocomplete>
           <span class="filter-hint">空白角色台词输入「无说话人」</span>
+        </div>
+        <div class="filters2">
+          <span class="filter-label">活动</span>
+          <el-autocomplete v-model="eventInput" clearable
+                           placeholder="搜索或选择（活动号/日文/中文）"
+                           style="width: 240px" size="small"
+                           :fetch-suggestions="queryEvents"
+                           @select="onEventSelect" @change="onEventInput">
+            <template #default="{ item }">
+              <span>{{ item.eventId }} {{ item.name.replace(/^\d+ /, '') }}</span>
+              <span v-if="item.nameCn" class="ev-cn">（{{ item.nameCn }}）</span>
+              <span class="sp-cnt">{{ item.date }}</span>
+            </template>
+          </el-autocomplete>
+          <span class="filter-label">时间</span>
+          <el-date-picker v-model="dateRange" type="daterange" clearable
+                          value-format="YYYY-MM-DD" size="small"
+                          start-placeholder="开始日期" end-placeholder="结束日期"
+                          style="width: 240px" @change="onDateRange" />
           <el-radio-group v-model="summarySort" size="small" @change="onSummarySortChange">
             <el-radio-button value="relevance">相关度</el-radio-button>
             <el-radio-button value="release">
