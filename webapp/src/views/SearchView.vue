@@ -272,7 +272,7 @@ function openDetail(item) {
           <span class="filter-hint">空白角色台词输入「无说话人」</span>
         </div>
         <div class="filters2">
-          <el-autocomplete v-model="eventInput" clearable
+          <el-autocomplete v-model="eventInput" clearable value-key="eventId"
                            placeholder="活动（搜索或选择，匹配活动号/日文名/中文译名）"
                            style="width: 230px"
                            :fetch-suggestions="queryEvents"

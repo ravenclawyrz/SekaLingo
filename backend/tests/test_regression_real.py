@@ -48,11 +48,11 @@ def test_contraction_bidirectional(c):
     assert any("ばかりじゃない" in t for t in texts), "查ではない应命中じゃない"
     assert any("不穏な予感" in (i["source"].get("episodeTitle") or "")
                for i in r["items"]), "应包含 event 057 不穏な予感"
-    # 反向：缩约等价命中（type 2）排在书写命中（type 0）之后、读音命中（type 3）
-    # 之前——读音命中曾被标为 type 0 挤占前排，修正后缩约等价在第 2 页即出现
+    # 反向：缩约等价命中（type 2）排在书写命中（type 0）之后——语料增长后
+    # 书写命中数远超单页容量（实测 ではない 首现于第 5 页），逐页扫描到第 8 页
     s = _s(c)
     found = False
-    for page in (1, 2, 3):
+    for page in range(1, 9):
         r2 = c.search_service.search("じゃない", s, page_size=500, page=page)
         if any("ではない" in t for t in _texts(r2)):
             found = True
@@ -184,9 +184,9 @@ def test_sense_disambiguation(c):
     assert hearsay["total"] < youtai["total"]
     # 様态查询不应返回传闻句（あるそうだ 类）
     assert not any(t.rstrip("。").endswith("あるそうだ") for t in _texts(youtai))
-    # だけ 限定 vs 程度
-    limit = c.search_service.search("[N]だけ", s, page_size=5)
-    extent = c.search_service.search("[V基本]だけ", s, page_size=5)
+    # だけ 限定 vs 程度（语料增长后扩大取样窗口）
+    limit = c.search_service.search("[N]だけ", s, page_size=500)
+    extent = c.search_service.search("[V基本]だけ", s, page_size=500)
     assert any("わたしだけ" in t for t in _texts(limit))
     assert any("だけなら" in t or "だけね" in t for t in _texts(extent))
 

@@ -544,38 +544,36 @@ class SearchService:
             if k in ql:
                 anchors = (HOLIDAY_ANCHORS[k][0], HOLIDAY_ANCHORS[k][1])
                 break
-        ranked: list[tuple[int, dict]] = []  # (匹配程度: 0括号角色/1锚点/2文本, 活动)
+        ranked: list[tuple[int, dict]] = []  # (匹配程度: 0强角色/1锚点/2文本/3弱3/4弱4)
         for e in evs:
             blob = (f"{e['eventId']} {e['name']} {e.get('nameJp') or ''} "
                     f"{e.get('nameCn') or ''}").lower()
-            if ql in blob:
-                ranked.append((2, e))
-                continue
             brackets = " ".join(_re.findall(r"[（(]([^)）]*)[)）]",
                                            f"{e.get('nameJp') or ''} "
                                            f"{e.get('nameCn') or ''}"))
-            # 强角色括号命中 → 最前（0）；弱3级 → 锚点之后（3）；弱4级 → 最后（4）
+            # 评估全部命中类型，取最高优先级（多项符合时按最强的一项排序）
+            kinds: list[int] = []
+            if ql in blob:
+                kinds.append(2)
             if any(c and c in brackets for c in chars_strong):
-                ranked.append((0, e))
-                continue
+                kinds.append(0)
             if any(c and c in brackets for c in chars_weak3):
-                ranked.append((3, e))
-                continue
+                kinds.append(3)
             if any(c and c in brackets for c in chars_weak4):
-                ranked.append((4, e))
-                continue
+                kinds.append(4)
             if anchors and e.get("date"):
                 from datetime import date as _d
                 try:
                     d = _d.fromisoformat(e["date"])
                 except ValueError:
-                    continue
-                if e["eventId"] in anchors[1]:
-                    continue
-                doy = (d.month, d.day)
-                if any(abs((doy[0] * 31 + doy[1]) - (a[0] * 31 + a[1])) <= 2
-                       for a in anchors[0]):
-                    ranked.append((1, e))
+                    d = None
+                if d is not None and e["eventId"] not in anchors[1]:
+                    doy = (d.month, d.day)
+                    if any(abs((doy[0] * 31 + doy[1]) - (a[0] * 31 + a[1])) <= 2
+                           for a in anchors[0]):
+                        kinds.append(1)
+            if kinds:
+                ranked.append((min(kinds), e))
         # 匹配程度高者在前，同程度按活动号新在前
         ranked.sort(key=lambda t: (t[0], -t[1]["eventId"]))
         return [e for _, e in ranked]

@@ -234,13 +234,19 @@ def test_char_rank_empty_search_ordering(c):
 
 
 def test_empty_search_release_order_newest(c):
-    """空检索 + 角色筛选 + 实装时间降序：最新内容在最前（随数据更新动态断言）。"""
-    latest = c.story_db._con().execute(
-        "SELECT MAX(event_id) FROM stories WHERE story_type='event'").fetchone()[0]
+    """空检索 + 角色筛选 + 实装时间降序：最新内容在最前（随数据更新动态断言）。
+
+    最新内容可能不是活动剧情（新卡面/生日剧情更晚实装），
+    因此与库内该角色的最大 release_order 对比。
+    """
+    top = c.story_db._con().execute(
+        "SELECT l.id, s.story_key FROM lines l JOIN stories s ON l.story_id=s.id"
+        " WHERE is_marker=0 AND speaker LIKE '%まふゆ%'"
+        " ORDER BY s.release_order DESC LIMIT 1").fetchone()
+    assert top is not None
     r = c.search_service.search("", {}, {"characters": ["まふゆ"]},
                                 sort=SortSpec(key="release", order="desc"), page_size=3)
-    assert r["items"][0]["source"]["storyKey"].startswith(str(latest)), \
-        f"最新活动 {latest} 应在最前"
+    assert r["items"][0]["lineId"] == top["id"], "最新内容应在最前"
 
 
 def test_summarize_entry_ids(c):

@@ -507,7 +507,7 @@ function openDetail(item, sourceQuery = null) {
         </div>
         <div class="filters2">
           <span class="filter-label">活动</span>
-          <el-autocomplete v-model="eventInput" clearable
+          <el-autocomplete v-model="eventInput" clearable value-key="eventId"
                            placeholder="搜索或选择（活动号/日文/中文）"
                            style="width: 240px" size="small"
                            :fetch-suggestions="queryEvents"

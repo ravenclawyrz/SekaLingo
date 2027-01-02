@@ -174,10 +174,18 @@ class DataUpdater:
                 "SELECT file_jp FROM stories WHERE file_jp IS NOT NULL")}
             db._con().execute("PRAGMA synchronous=OFF")
             dates, dates_git = self._load_dates()
+            preserved: dict[str, str] = {}
+            if reimport:
+                for r in db._con().execute(
+                        "SELECT file_jp, release_date FROM stories"
+                        " WHERE file_jp IS NOT NULL"):
+                    if r["file_jp"] in reimport:
+                        preserved[r["file_jp"]] = r["release_date"]
             importer = DataImporter(repo_dir, release_dates=dates,
                                     release_dates_git=dates_git,
                                     update_date=update_date,
-                                    commit_dates=commit_dates)
+                                    commit_dates=commit_dates,
+                                    preserved_dates=preserved)
             # 内容签名变化检测：已导入文件的 JP/CN 内容有更新（如国服仓库
             # 给老剧情补上翻译）时重导该文件，重新执行全套配对逻辑；
             # 配对逻辑版本升级（MATCHING_VERSION）时对全部文件重配，
@@ -262,6 +270,7 @@ class DataUpdater:
             max_line_id = int(db._con().execute(
                 "SELECT COALESCE(MAX(id), 0) FROM lines").fetchone()[0])
             need_index = stats.stories > 0 or indexed_to < max_line_id \
+                or indexed_to > max_line_id \
                 or not analyzer_marked
             if need_index:
                 only_after = indexed_to if indexed_to > 0 else 0

@@ -102,7 +102,8 @@ class DataImporter:
                  release_dates: dict[str, str] | None = None,
                  release_dates_git: set[str] | None = None,
                  update_date: str | None = None,
-                 commit_dates: dict[str, str] | None = None):
+                 commit_dates: dict[str, str] | None = None,
+                 preserved_dates: dict[str, str] | None = None):
         """release_dates：{story_jp 相对路径: YYYY-MM-DD}；可为 None。
         release_dates_git：其中来自 git 提交历史的真实日期文件（其余为推测）。
         update_date：仓库最新提交日期（兜底）。
@@ -112,6 +113,9 @@ class DataImporter:
         self.jp_root = self.repo / "story_jp"
         self.cn_root = self.repo / "story_cn"
         self.release_dates = release_dates or {}
+        # 重导条目的既有日期（实装时间规则：条目首次出现在仓库的时间；
+        # 已导入条目保持既有日期，仓库历史重写不影响）
+        self.preserved_dates = preserved_dates or {}
         self.release_dates_git = release_dates_git or set()
         self.update_date = update_date
         self.commit_dates = commit_dates or {}
@@ -399,16 +403,25 @@ class DataImporter:
         group_name, character_name = self._parse_roles(story_type, story_key)
         release_order = self._release_order(story_type, event_id, chapter,
                                             episode_id, jp_file.name, str(rel))
-        release_date = self.release_dates.get(str(rel))
+        # 实装时间 = 条目首次出现在仓库的时间：
+        # 1) 重导条目保持既有日期（历史重写不影响已记录日期）；
+        # 2) 新条目用 git 首现提交日期；3) 日期表兜底；4) 更新日兜底
+        release_date = self.preserved_dates.get(str(rel))
         release_date_exact = 1 if str(rel) in self.release_dates_git else 0
-        if release_date is None and self.update_date:
-            # 日期表缺失时不自动推断：按仓库提交日期（各文件首现提交日优先，
-            # 缺失时用最新提交日兜底），长时间未更新时保留中途提交的先后顺序
-            from datetime import date as _date
-            d = self.commit_dates.get(str(rel)) or self.update_date
-            release_date = d
+        from_date_source = False
+        if release_date is None and self.commit_dates:
+            release_date = self.commit_dates.get(str(rel))
             release_date_exact = 1
-            release_order = 1000000 + (_date.fromisoformat(d)
+            from_date_source = release_date is not None
+        if release_date is None:
+            release_date = self.release_dates.get(str(rel))
+        if release_date is None and self.update_date:
+            release_date = self.update_date
+            release_date_exact = 1
+            from_date_source = True
+        if from_date_source and release_date:
+            from datetime import date as _date
+            release_order = 1000000 + (_date.fromisoformat(release_date)
                                        - _date(2020, 1, 1)).days
         story = {
             "story_type": story_type,
